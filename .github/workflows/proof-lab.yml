@@ -1,0 +1,55 @@
+name: Proof Lab
+on:
+  push:
+    paths: ['proof-lab/**', '.github/workflows/proof-lab.yml']
+  pull_request:
+    paths: ['proof-lab/**', '.github/workflows/proof-lab.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Install Lean release
+        working-directory: proof-lab
+        run: |
+          v=$(cut -d: -f2 lean-toolchain)
+          bundle="lean-${v#v}-linux"
+          curl -fLsS --retry 3 "https://github.com/leanprover/lean4/releases/download/$v/$bundle.tar.zst" -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "567725f83133b7449dbfc6eb87bbc31f1c4df8d035687d17f07e46ce78a27980  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c -
+          tar -I zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/$bundle/bin" >> "$GITHUB_PATH"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - uses: actions/checkout@v6
+        with:
+          repository: jorgescu/chronos-lab
+          ref: 5646a261fcea7a3c62d281c645435e4be5947600
+          path: oracle
+          persist-credentials: false
+      - name: Check original scheduler
+        working-directory: oracle
+        run: npm test
+      - name: Verify, compile, compare and measure
+        working-directory: proof-lab
+        run: python3 engine/run.py ../oracle
+      - name: Reject corrupt evidence and exercise both cases on Chromium
+        working-directory: proof-lab
+        run: |
+          python3 engine/negative.py
+          python3 -m venv "$RUNNER_TEMP/pw"
+          source "$RUNNER_TEMP/pw/bin/activate"
+          pip install playwright==1.56.0
+          SHOT=1 CHROME=$(which google-chrome) python web/smoke.py
+          cp build/replay-1280.png build/replay-390.png dist/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: proof-lab
+          path: proof-lab/dist/
+          if-no-files-found: error

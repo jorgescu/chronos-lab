@@ -58,3 +58,9 @@ This source snapshot is based on archived development revision `ec78051f1fb8802a
 ## Perceptual Inspector
 
 Open [Chronos with the inspector](https://jorgescu.github.io/instruments/chronos-perception/) and expand **Perceptual Inspector** under the execution timeline. The ruler, scheduler state and optional sound follow the same replay cursor. [Perception Lab](https://jorgescu.github.io/instruments/perception-lab/) uses this engine alongside other computational experiments. See [Inspectable UI](inspectable-ui/README.md) for the event contract, reproduction commands and evidence.
+
+## Proof Lab
+
+[Compare tick service and adaptive jumps](https://jorgescu.github.io/instruments/proof-lab/) · [Code and reproduction](proof-lab/README.md)
+
+Lean checks equality of all finite service prefixes for an ordered, lock-free list of jobs. Native differential tests compare this projection with a pinned Chronos release. Mutexes, the TypeScript implementation and the full event protocol are outside the theorem. The scheduler and its build are unchanged.
