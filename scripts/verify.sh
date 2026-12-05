@@ -8,6 +8,8 @@ case "${1:-core}" in
     while IFS= read -r -d '' src; do node --check "$src"; done < <(git ls-files -z '*.js' '*.mjs' '*.cjs' ':!dist/**' ':!**/runtime.js')
     npm run typecheck
     npm test
+    npx --no-install tsc --strict --noEmit --target es2022 --lib es2022,dom inspectable-ui/lib/index.d.ts
+    node --test inspectable-ui/tests/*.test.mjs
     npm run build
     ;;
   integration)

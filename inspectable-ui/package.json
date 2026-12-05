@@ -1,0 +1,6 @@
+{
+ "name":"inspectable-ui", "version":"1.0.0", "private":true, "type":"module",
+ "exports":{".":{"types":"./lib/index.d.ts","import":"./lib/index.js"},"./tokens.css":"./lib/tokens.css"},
+ "files":["lib","BENCHO-LICENSE","THIRD_PARTY_NOTICES.md","LICENSE"],
+ "scripts":{"test":"node --test tests/*.test.mjs","build":"node build.mjs","bench":"node tests/bench.mjs"}
+}

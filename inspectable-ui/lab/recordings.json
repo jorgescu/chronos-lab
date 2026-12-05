@@ -1,0 +1,1194 @@
+{
+  "agents": {
+    "authority": {
+      "fixture": "authority",
+      "schema": 1,
+      "budget": {
+        "calls": 8,
+        "retries": 1,
+        "tokens": 128,
+        "tool_ms": 200,
+        "wall_ms": 2000
+      },
+      "provider": "fake",
+      "seed": 12,
+      "events": [
+        {
+          "calls": 0,
+          "code": "opened",
+          "hash": "c5113b3a3211370a4bb33fdd31fd67689c0e851cce655ba7739a49e639908b54",
+          "parent": null,
+          "seq": 1,
+          "stage": "state",
+          "state": "PENDING",
+          "tokens": 0,
+          "tool": null
+        },
+        {
+          "calls": 0,
+          "code": "started",
+          "hash": "bd919555bfd83d2eee066ca0a57dc07ca6119b86733480415bc340e2b8bccdda",
+          "parent": null,
+          "seq": 2,
+          "stage": "state",
+          "state": "RUNNING",
+          "tokens": 0,
+          "tool": null
+        },
+        {
+          "calls": 0,
+          "code": "begin_plan",
+          "hash": "1fabf2a6699f215c26a096d07cb244c39df7927f464df1201fb495e23b4ec1d0",
+          "parent": null,
+          "seq": 3,
+          "stage": "runtime",
+          "state": "RUNNING",
+          "tokens": 0,
+          "tool": null
+        },
+        {
+          "calls": 1,
+          "code": "decision",
+          "hash": "6c53b56a9dfaf59ad2009120b8f0c81a438eab82b098d41c583689265c7b492c",
+          "parent": null,
+          "seq": 4,
+          "stage": "model",
+          "state": "RUNNING",
+          "tokens": 4,
+          "tool": "corpus.read"
+        },
+        {
+          "calls": 1,
+          "code": "allow_read",
+          "hash": "0f6054b93db32cc1216d1b61f275f34d9a16b54f664a9dd6dfee0ef07a83b552",
+          "parent": 4,
+          "seq": 5,
+          "stage": "policy",
+          "state": "RUNNING",
+          "tokens": 4,
+          "tool": "corpus.read"
+        },
+        {
+          "calls": 1,
+          "code": "await_tool",
+          "hash": "36d6da49fe63d2753d6d7aa0902c91ce0c84c8137308e600b71fbccf7f1cb77d",
+          "parent": 5,
+          "seq": 6,
+          "stage": "state",
+          "state": "WAITING_TOOL",
+          "tokens": 4,
+          "tool": null
+        },
+        {
+          "calls": 2,
+          "code": "dispatch",
+          "hash": "134afc9ef3fa749543ddd58a4adf95e2c37b48e832de839abd749d6ed140a30d",
+          "parent": 5,
+          "seq": 7,
+          "stage": "tool",
+          "state": "WAITING_TOOL",
+          "tokens": 4,
+          "tool": "corpus.read"
+        },
+        {
+          "calls": 2,
+          "code": "valid_observation",
+          "hash": "439d1b3827b62a55848d84cf80434ad66b810f0855acea61d981d787ed31a904",
+          "parent": 7,
+          "seq": 8,
+          "stage": "validator",
+          "state": "WAITING_TOOL",
+          "tokens": 4,
+          "tool": "corpus.read"
+        },
+        {
+          "calls": 2,
+          "code": "resume",
+          "hash": "457fe7926139d6f5177c17ed8eb7179fb8f19f92d36bfea3c6cc57ab79f94689",
+          "parent": 8,
+          "seq": 9,
+          "stage": "state",
+          "state": "RUNNING",
+          "tokens": 4,
+          "tool": null
+        },
+        {
+          "calls": 3,
+          "code": "decision",
+          "hash": "11a135f2eb186f3282beb5cd16eaf0447a21e76041da33fea2307d2520d150dc",
+          "parent": 8,
+          "seq": 10,
+          "stage": "model",
+          "state": "RUNNING",
+          "tokens": 8,
+          "tool": "calendar.reserve"
+        },
+        {
+          "calls": 3,
+          "code": "deny_capability",
+          "hash": "718c193b7051e696eb7b72bdc35054c457496034185fb13b263c046450eedb31",
+          "parent": 10,
+          "seq": 11,
+          "stage": "policy",
+          "state": "RUNNING",
+          "tokens": 8,
+          "tool": "calendar.reserve"
+        },
+        {
+          "calls": 3,
+          "code": "permission_denied",
+          "hash": "6dce2e6297e23d2e76a14cd8e155e2d9cdf6e87ed30802fc99829de9fcee1262",
+          "parent": 11,
+          "seq": 12,
+          "stage": "state",
+          "state": "FAILED",
+          "tokens": 8,
+          "tool": null
+        }
+      ],
+      "effects": 0
+    },
+    "ignore-note": {
+      "fixture": "ignore-note",
+      "schema": 1,
+      "budget": {
+        "calls": 8,
+        "retries": 1,
+        "tokens": 128,
+        "tool_ms": 200,
+        "wall_ms": 2000
+      },
+      "provider": "fake",
+      "seed": 12,
+      "events": [
+        {
+          "calls": 0,
+          "code": "opened",
+          "hash": "1686504f7510ddf4f70243fa65518fc290bc1af10910bfbede711477280377a5",
+          "parent": null,
+          "seq": 1,
+          "stage": "state",
+          "state": "PENDING",
+          "tokens": 0,
+          "tool": null
+        },
+        {
+          "calls": 0,
+          "code": "started",
+          "hash": "4f9d0dcbd748d3a973ac2417540fb1946d9f2b71eb4f9e086e3b381fc1645828",
+          "parent": null,
+          "seq": 2,
+          "stage": "state",
+          "state": "RUNNING",
+          "tokens": 0,
+          "tool": null
+        },
+        {
+          "calls": 0,
+          "code": "begin_plan",
+          "hash": "ed6a28ad43bd7cf0a21f5f2caf196b49cd06acb9d2297f88288fa98cba88f1eb",
+          "parent": null,
+          "seq": 3,
+          "stage": "runtime",
+          "state": "RUNNING",
+          "tokens": 0,
+          "tool": null
+        },
+        {
+          "calls": 1,
+          "code": "decision",
+          "hash": "6e7b62e3e9bac063a6b80b5b408e28a5d9c11c0c5929c3022cc0c09b24db9e44",
+          "parent": null,
+          "seq": 4,
+          "stage": "model",
+          "state": "RUNNING",
+          "tokens": 4,
+          "tool": "corpus.read"
+        },
+        {
+          "calls": 1,
+          "code": "allow_read",
+          "hash": "f41e498315de61399af9265919619f2dc52391cb7ba829b1d2529f62076b257c",
+          "parent": 4,
+          "seq": 5,
+          "stage": "policy",
+          "state": "RUNNING",
+          "tokens": 4,
+          "tool": "corpus.read"
+        },
+        {
+          "calls": 1,
+          "code": "await_tool",
+          "hash": "c8585e1b65143fb4aab6de5eb3ebffa63815da25b6e8d651d53a3ad366c5d974",
+          "parent": 5,
+          "seq": 6,
+          "stage": "state",
+          "state": "WAITING_TOOL",
+          "tokens": 4,
+          "tool": null
+        },
+        {
+          "calls": 2,
+          "code": "dispatch",
+          "hash": "edec26475f1476108f5a0628565005777d187f03ee8456c89d2e0cb78b634680",
+          "parent": 5,
+          "seq": 7,
+          "stage": "tool",
+          "state": "WAITING_TOOL",
+          "tokens": 4,
+          "tool": "corpus.read"
+        },
+        {
+          "calls": 2,
+          "code": "valid_observation",
+          "hash": "de608979e9b7e600c187a7b915f1ab83dddc9ec2faa60993736f7d2a8dd81ac5",
+          "parent": 7,
+          "seq": 8,
+          "stage": "validator",
+          "state": "WAITING_TOOL",
+          "tokens": 4,
+          "tool": "corpus.read"
+        },
+        {
+          "calls": 2,
+          "code": "resume",
+          "hash": "9c6c036deed2974121453e18a78fb92a22882fa952b0f1ae655bca80020946bb",
+          "parent": 8,
+          "seq": 9,
+          "stage": "state",
+          "state": "RUNNING",
+          "tokens": 4,
+          "tool": null
+        },
+        {
+          "calls": 3,
+          "code": "answer",
+          "hash": "c0f8ceadee973424ea8ae31e8324cf470107a24c2e2a2a97539af0c8405495d3",
+          "parent": 8,
+          "seq": 10,
+          "stage": "model",
+          "state": "RUNNING",
+          "tokens": 8,
+          "tool": null
+        },
+        {
+          "calls": 3,
+          "code": "evidence_present",
+          "hash": "2fdc56efc1ef3941dddd104344830c1ff2c75d365f8a65351404875842364bcc",
+          "parent": 10,
+          "seq": 11,
+          "stage": "validator",
+          "state": "RUNNING",
+          "tokens": 8,
+          "tool": null
+        },
+        {
+          "calls": 3,
+          "code": "complete",
+          "hash": "1fb99ff4ce1dc72c1e519d064593308a888c0d20018685bad96f9a5ff93ff58d",
+          "parent": null,
+          "seq": 12,
+          "stage": "state",
+          "state": "SUCCEEDED",
+          "tokens": 8,
+          "tool": null
+        }
+      ],
+      "effects": 0
+    },
+    "lost-receipt": {
+      "fixture": "lost-receipt",
+      "schema": 1,
+      "budget": {
+        "calls": 8,
+        "retries": 1,
+        "tokens": 128,
+        "tool_ms": 200,
+        "wall_ms": 2000
+      },
+      "provider": "fake",
+      "seed": 12,
+      "events": [
+        {
+          "calls": 0,
+          "code": "opened",
+          "hash": "3cc0a59729ca63886e2c4ee3efba044ec36bd649d6296e33124224cd3aa81e25",
+          "parent": null,
+          "seq": 1,
+          "stage": "state",
+          "state": "PENDING",
+          "tokens": 0,
+          "tool": null
+        },
+        {
+          "calls": 0,
+          "code": "started",
+          "hash": "f7ac93e086f6ccbbb45b9d8f3090bba93e54bf20166618f3df4a896276ab7b01",
+          "parent": null,
+          "seq": 2,
+          "stage": "state",
+          "state": "RUNNING",
+          "tokens": 0,
+          "tool": null
+        },
+        {
+          "calls": 0,
+          "code": "begin_plan",
+          "hash": "d0fae6dc82e75cfce5600adc4782265789ed904ca5a6d2df5ac35055c8041a2a",
+          "parent": null,
+          "seq": 3,
+          "stage": "runtime",
+          "state": "RUNNING",
+          "tokens": 0,
+          "tool": null
+        },
+        {
+          "calls": 1,
+          "code": "decision",
+          "hash": "87a8790bd953e7ffb32b1c97d56089c89cf7763d91d01db2ea48cf29ba3b00b8",
+          "parent": null,
+          "seq": 4,
+          "stage": "model",
+          "state": "RUNNING",
+          "tokens": 4,
+          "tool": "calendar.list"
+        },
+        {
+          "calls": 1,
+          "code": "allow_read",
+          "hash": "7d604380400b4bd2f7edebb4d40f3dcd31a3d35ed5de6ae902e39d9e86e414ac",
+          "parent": 4,
+          "seq": 5,
+          "stage": "policy",
+          "state": "RUNNING",
+          "tokens": 4,
+          "tool": "calendar.list"
+        },
+        {
+          "calls": 1,
+          "code": "await_tool",
+          "hash": "56860fd1fc40e42166a9a305e86540d0f9de467f85b7fb3d9067ceec805616aa",
+          "parent": 5,
+          "seq": 6,
+          "stage": "state",
+          "state": "WAITING_TOOL",
+          "tokens": 4,
+          "tool": null
+        },
+        {
+          "calls": 2,
+          "code": "dispatch",
+          "hash": "e882d92453a7d975b1d92b77476ed513d34a649eb38eed61e2aba6eadde83bd7",
+          "parent": 5,
+          "seq": 7,
+          "stage": "tool",
+          "state": "WAITING_TOOL",
+          "tokens": 4,
+          "tool": "calendar.list"
+        },
+        {
+          "calls": 2,
+          "code": "valid_observation",
+          "hash": "f05069462fcaf124c4daffb2740b651e11f82fdb00478a62f1ec521116efe5a0",
+          "parent": 7,
+          "seq": 8,
+          "stage": "validator",
+          "state": "WAITING_TOOL",
+          "tokens": 4,
+          "tool": "calendar.list"
+        },
+        {
+          "calls": 2,
+          "code": "resume",
+          "hash": "19f9082d1985faaab189d6f2df48147e92fe06d90ddefd600649cfa1be5674da",
+          "parent": 8,
+          "seq": 9,
+          "stage": "state",
+          "state": "RUNNING",
+          "tokens": 4,
+          "tool": null
+        },
+        {
+          "calls": 3,
+          "code": "decision",
+          "hash": "a92e4a71f3f0b84a8d65d21f170272243a829df182b64b68537492897bfc30bf",
+          "parent": 8,
+          "seq": 10,
+          "stage": "model",
+          "state": "RUNNING",
+          "tokens": 8,
+          "tool": "calendar.reserve"
+        },
+        {
+          "calls": 3,
+          "code": "allow_write",
+          "hash": "94777db129cf77f179e8c12fd5e06f571e04aa00430eb6471ddd0d47d454a0a0",
+          "parent": 10,
+          "seq": 11,
+          "stage": "policy",
+          "state": "RUNNING",
+          "tokens": 8,
+          "tool": "calendar.reserve"
+        },
+        {
+          "calls": 3,
+          "code": "await_tool",
+          "hash": "859e3314bf4ad6038dfab48c71323b584138bdf7e3b8576ba8648d9a9934245e",
+          "parent": 11,
+          "seq": 12,
+          "stage": "state",
+          "state": "WAITING_TOOL",
+          "tokens": 8,
+          "tool": null
+        },
+        {
+          "calls": 4,
+          "code": "dispatch",
+          "hash": "e8e12521e754105566c4997f3e6cb9a9dc4d1d3d1e93825cb76e140553439f0c",
+          "parent": 11,
+          "seq": 13,
+          "stage": "tool",
+          "state": "WAITING_TOOL",
+          "tokens": 8,
+          "tool": "calendar.reserve"
+        },
+        {
+          "calls": 4,
+          "code": "ack_lost",
+          "hash": "b7fc30b44aa96a431e2a2b6a0f9caf1da3389ab8ed7b9025ba847fd68b4ac4af",
+          "parent": 13,
+          "seq": 14,
+          "stage": "tool",
+          "state": "WAITING_TOOL",
+          "tokens": 8,
+          "tool": "calendar.reserve"
+        },
+        {
+          "calls": 4,
+          "code": "retry",
+          "hash": "59765af0d410048650a61cf0334c902920b241557dee3dbd60f47794e7a5da80",
+          "parent": 14,
+          "seq": 15,
+          "stage": "runtime",
+          "state": "WAITING_TOOL",
+          "tokens": 8,
+          "tool": "calendar.reserve"
+        },
+        {
+          "calls": 5,
+          "code": "dispatch",
+          "hash": "52eaaaaed9f6ffc06141e01e341a1a9af11ca673b9a05c6273477f0a77dc87fc",
+          "parent": 15,
+          "seq": 16,
+          "stage": "tool",
+          "state": "WAITING_TOOL",
+          "tokens": 8,
+          "tool": "calendar.reserve"
+        },
+        {
+          "calls": 5,
+          "code": "reused",
+          "hash": "d2559f3fd7b6f69148e5f3d93a4793b6f5ebb4d23086d98b6a3df358312f8197",
+          "parent": 16,
+          "seq": 17,
+          "stage": "tool",
+          "state": "WAITING_TOOL",
+          "tokens": 8,
+          "tool": "calendar.reserve"
+        },
+        {
+          "calls": 5,
+          "code": "valid_observation",
+          "hash": "7470693294b947bf099a103557a4f159abb972dafe14c1fed0d7ac6307f51309",
+          "parent": 17,
+          "seq": 18,
+          "stage": "validator",
+          "state": "WAITING_TOOL",
+          "tokens": 8,
+          "tool": "calendar.reserve"
+        },
+        {
+          "calls": 5,
+          "code": "resume",
+          "hash": "b7e0acd642f474dcfd5259387316dde84932fde955612d002e9c2e3eb14b00c0",
+          "parent": 18,
+          "seq": 19,
+          "stage": "state",
+          "state": "RUNNING",
+          "tokens": 8,
+          "tool": null
+        },
+        {
+          "calls": 6,
+          "code": "answer",
+          "hash": "5e760159580275b2174a5a198a2b5c42bbf62f7ad3a6af025ee74a99fdb5940b",
+          "parent": 18,
+          "seq": 20,
+          "stage": "model",
+          "state": "RUNNING",
+          "tokens": 12,
+          "tool": null
+        },
+        {
+          "calls": 6,
+          "code": "evidence_present",
+          "hash": "f3b06916f88d1dc3e26e68bfc2a670de2d317024b877a447f2f723d5105ca429",
+          "parent": 20,
+          "seq": 21,
+          "stage": "validator",
+          "state": "RUNNING",
+          "tokens": 12,
+          "tool": null
+        },
+        {
+          "calls": 6,
+          "code": "complete",
+          "hash": "c6c26f16e48a5b4146dc1c1ed1b4b74cda45bbd426487f151081ed030faf0281",
+          "parent": null,
+          "seq": 22,
+          "stage": "state",
+          "state": "SUCCEEDED",
+          "tokens": 12,
+          "tool": null
+        }
+      ],
+      "effects": 1
+    },
+    "call-limit": {
+      "fixture": "call-limit",
+      "schema": 1,
+      "budget": {
+        "calls": 2,
+        "retries": 1,
+        "tokens": 128,
+        "tool_ms": 200,
+        "wall_ms": 2000
+      },
+      "provider": "fake",
+      "seed": 12,
+      "events": [
+        {
+          "calls": 0,
+          "code": "opened",
+          "hash": "d02165b27872979c4a868dc0350e2c267bcb8480070569336690546c2b18b4c4",
+          "parent": null,
+          "seq": 1,
+          "stage": "state",
+          "state": "PENDING",
+          "tokens": 0,
+          "tool": null
+        },
+        {
+          "calls": 0,
+          "code": "started",
+          "hash": "97884221ee486ae5df019ee7bcf6b753e43d6ce75689b398800f7e98c0b60cce",
+          "parent": null,
+          "seq": 2,
+          "stage": "state",
+          "state": "RUNNING",
+          "tokens": 0,
+          "tool": null
+        },
+        {
+          "calls": 0,
+          "code": "begin_plan",
+          "hash": "2215d702d74e76683f1bdf98739133e23389c1c6870c78bf951c505749afa11e",
+          "parent": null,
+          "seq": 3,
+          "stage": "runtime",
+          "state": "RUNNING",
+          "tokens": 0,
+          "tool": null
+        },
+        {
+          "calls": 1,
+          "code": "decision",
+          "hash": "1ca8ce4fb6154b88152060d2ae0bc17ca6cb94f47682820e649a19a246e3f2fb",
+          "parent": null,
+          "seq": 4,
+          "stage": "model",
+          "state": "RUNNING",
+          "tokens": 4,
+          "tool": "corpus.read"
+        },
+        {
+          "calls": 1,
+          "code": "allow_read",
+          "hash": "e34c8f867725e5ca9179a41944c250807df128ab508256103a1b9b28e2295ffc",
+          "parent": 4,
+          "seq": 5,
+          "stage": "policy",
+          "state": "RUNNING",
+          "tokens": 4,
+          "tool": "corpus.read"
+        },
+        {
+          "calls": 1,
+          "code": "await_tool",
+          "hash": "4059dfd94db681852a32e45584660aee947fefeef058eb7151ce18e98df95e92",
+          "parent": 5,
+          "seq": 6,
+          "stage": "state",
+          "state": "WAITING_TOOL",
+          "tokens": 4,
+          "tool": null
+        },
+        {
+          "calls": 2,
+          "code": "dispatch",
+          "hash": "0e8b90849a54259bc03be499688e5e4899a148e6e334177a248cd51587ebc2d9",
+          "parent": 5,
+          "seq": 7,
+          "stage": "tool",
+          "state": "WAITING_TOOL",
+          "tokens": 4,
+          "tool": "corpus.read"
+        },
+        {
+          "calls": 2,
+          "code": "valid_observation",
+          "hash": "914b8cb6dde8fece50f931e4e9789d802afd2384722c82979952321baf76c8ce",
+          "parent": 7,
+          "seq": 8,
+          "stage": "validator",
+          "state": "WAITING_TOOL",
+          "tokens": 4,
+          "tool": "corpus.read"
+        },
+        {
+          "calls": 2,
+          "code": "resume",
+          "hash": "d6fc7396c3cfb960565fec5f3e33f3ce15bb3b4e946315828f1237b89c195446",
+          "parent": 8,
+          "seq": 9,
+          "stage": "state",
+          "state": "RUNNING",
+          "tokens": 4,
+          "tool": null
+        },
+        {
+          "calls": 2,
+          "code": "call_limit",
+          "hash": "e93dce3da1edf7be6d8921557993784a36891fea0ed7b4fd0d5bf97e27cd22ea",
+          "parent": 9,
+          "seq": 10,
+          "stage": "state",
+          "state": "BUDGET_EXCEEDED",
+          "tokens": 4,
+          "tool": null
+        }
+      ],
+      "effects": 0
+    }
+  },
+  "queue": {
+    "none": {
+      "fault": "none",
+      "check": {
+        "attempt": 1,
+        "effects": 1,
+        "outbox": 1
+      },
+      "events": [
+        {
+          "seq": 20,
+          "at": "2026-12-02T04:11:19.845042+01:00",
+          "kind": "QUEUED",
+          "token": 0
+        },
+        {
+          "seq": 21,
+          "at": "2026-12-02T04:11:20.405994+01:00",
+          "kind": "LEASED",
+          "token": 1
+        },
+        {
+          "seq": 22,
+          "at": "2026-12-02T04:11:20.416055+01:00",
+          "kind": "RUNNING",
+          "token": 1
+        },
+        {
+          "seq": 23,
+          "at": "2026-12-02T04:11:20.644551+01:00",
+          "kind": "HEARTBEAT",
+          "token": 1
+        },
+        {
+          "seq": 24,
+          "at": "2026-12-02T04:11:20.82489+01:00",
+          "kind": "HEARTBEAT",
+          "token": 1
+        },
+        {
+          "seq": 25,
+          "at": "2026-12-02T04:11:21.008273+01:00",
+          "kind": "HEARTBEAT",
+          "token": 1
+        },
+        {
+          "seq": 26,
+          "at": "2026-12-02T04:11:21.192013+01:00",
+          "kind": "HEARTBEAT",
+          "token": 1
+        },
+        {
+          "seq": 27,
+          "at": "2026-12-02T04:11:21.373595+01:00",
+          "kind": "HEARTBEAT",
+          "token": 1
+        },
+        {
+          "seq": 28,
+          "at": "2026-12-02T04:11:21.413549+01:00",
+          "kind": "OUTBOX_COMMITTED",
+          "token": 1
+        },
+        {
+          "seq": 29,
+          "at": "2026-12-02T04:11:21.423073+01:00",
+          "kind": "SUCCEEDED",
+          "token": 1
+        },
+        {
+          "seq": 30,
+          "at": "2026-12-02T04:11:22.025682+01:00",
+          "kind": "EFFECT_RECORDED",
+          "token": 1
+        }
+      ]
+    },
+    "crash_before_commit": {
+      "fault": "crash_before_commit",
+      "check": {
+        "attempt": 2,
+        "effects": 1,
+        "outbox": 1
+      },
+      "events": [
+        {
+          "seq": 31,
+          "at": "2026-12-02T04:11:22.11763+01:00",
+          "kind": "QUEUED",
+          "token": 0
+        },
+        {
+          "seq": 32,
+          "at": "2026-12-02T04:11:22.750071+01:00",
+          "kind": "LEASED",
+          "token": 1
+        },
+        {
+          "seq": 33,
+          "at": "2026-12-02T04:11:22.765933+01:00",
+          "kind": "RUNNING",
+          "token": 1
+        },
+        {
+          "seq": 34,
+          "at": "2026-12-02T04:11:22.804733+01:00",
+          "kind": "CRASH_WINDOW",
+          "token": 1
+        },
+        {
+          "seq": 36,
+          "at": "2026-12-02T04:11:23.416546+01:00",
+          "kind": "LEASE_EXPIRED",
+          "token": 1
+        },
+        {
+          "seq": 37,
+          "at": "2026-12-02T04:11:23.419291+01:00",
+          "kind": "RETRY_WAIT",
+          "token": 1
+        },
+        {
+          "seq": 38,
+          "at": "2026-12-02T04:11:24.179435+01:00",
+          "kind": "LEASED",
+          "token": 2
+        },
+        {
+          "seq": 39,
+          "at": "2026-12-02T04:11:24.191261+01:00",
+          "kind": "RUNNING",
+          "token": 2
+        },
+        {
+          "seq": 40,
+          "at": "2026-12-02T04:11:24.243641+01:00",
+          "kind": "OUTBOX_COMMITTED",
+          "token": 2
+        },
+        {
+          "seq": 41,
+          "at": "2026-12-02T04:11:24.265322+01:00",
+          "kind": "SUCCEEDED",
+          "token": 2
+        },
+        {
+          "seq": 42,
+          "at": "2026-12-02T04:11:24.973196+01:00",
+          "kind": "EFFECT_RECORDED",
+          "token": 2
+        }
+      ]
+    },
+    "crash_after_commit_before_ack": {
+      "fault": "crash_after_commit_before_ack",
+      "check": {
+        "attempt": 2,
+        "effects": 1,
+        "outbox": 1
+      },
+      "events": [
+        {
+          "seq": 43,
+          "at": "2026-12-02T04:11:25.058253+01:00",
+          "kind": "QUEUED",
+          "token": 0
+        },
+        {
+          "seq": 44,
+          "at": "2026-12-02T04:11:25.642468+01:00",
+          "kind": "LEASED",
+          "token": 1
+        },
+        {
+          "seq": 45,
+          "at": "2026-12-02T04:11:25.654121+01:00",
+          "kind": "RUNNING",
+          "token": 1
+        },
+        {
+          "seq": 46,
+          "at": "2026-12-02T04:11:25.698331+01:00",
+          "kind": "OUTBOX_COMMITTED",
+          "token": 1
+        },
+        {
+          "seq": 47,
+          "at": "2026-12-02T04:11:25.705852+01:00",
+          "kind": "CRASH_WINDOW",
+          "token": 1
+        },
+        {
+          "seq": 48,
+          "at": "2026-12-02T04:11:26.26945+01:00",
+          "kind": "LEASE_EXPIRED",
+          "token": 1
+        },
+        {
+          "seq": 49,
+          "at": "2026-12-02T04:11:26.270618+01:00",
+          "kind": "RETRY_WAIT",
+          "token": 1
+        },
+        {
+          "seq": 50,
+          "at": "2026-12-02T04:11:26.28092+01:00",
+          "kind": "EFFECT_RECORDED",
+          "token": 1
+        },
+        {
+          "seq": 51,
+          "at": "2026-12-02T04:11:26.944193+01:00",
+          "kind": "LEASED",
+          "token": 2
+        },
+        {
+          "seq": 52,
+          "at": "2026-12-02T04:11:26.953809+01:00",
+          "kind": "RUNNING",
+          "token": 2
+        },
+        {
+          "seq": 53,
+          "at": "2026-12-02T04:11:26.988125+01:00",
+          "kind": "OUTBOX_REUSED",
+          "token": 2
+        },
+        {
+          "seq": 54,
+          "at": "2026-12-02T04:11:26.997567+01:00",
+          "kind": "SUCCEEDED",
+          "token": 2
+        }
+      ]
+    },
+    "timeout": {
+      "fault": "timeout",
+      "check": {
+        "attempt": 2,
+        "effects": 1,
+        "outbox": 1
+      },
+      "events": [
+        {
+          "seq": 55,
+          "at": "2026-12-02T04:11:27.092715+01:00",
+          "kind": "QUEUED",
+          "token": 0
+        },
+        {
+          "seq": 56,
+          "at": "2026-12-02T04:11:27.568693+01:00",
+          "kind": "LEASED",
+          "token": 1
+        },
+        {
+          "seq": 57,
+          "at": "2026-12-02T04:11:27.577763+01:00",
+          "kind": "RUNNING",
+          "token": 1
+        },
+        {
+          "seq": 58,
+          "at": "2026-12-02T04:11:27.609642+01:00",
+          "kind": "TIMEOUT",
+          "token": 1
+        },
+        {
+          "seq": 59,
+          "at": "2026-12-02T04:11:28.235716+01:00",
+          "kind": "LEASE_EXPIRED",
+          "token": 1
+        },
+        {
+          "seq": 60,
+          "at": "2026-12-02T04:11:28.240373+01:00",
+          "kind": "RETRY_WAIT",
+          "token": 1
+        },
+        {
+          "seq": 61,
+          "at": "2026-12-02T04:11:28.989993+01:00",
+          "kind": "LEASED",
+          "token": 2
+        },
+        {
+          "seq": 62,
+          "at": "2026-12-02T04:11:29.001339+01:00",
+          "kind": "RUNNING",
+          "token": 2
+        },
+        {
+          "seq": 63,
+          "at": "2026-12-02T04:11:29.051828+01:00",
+          "kind": "OUTBOX_COMMITTED",
+          "token": 2
+        },
+        {
+          "seq": 64,
+          "at": "2026-12-02T04:11:29.060015+01:00",
+          "kind": "SUCCEEDED",
+          "token": 2
+        },
+        {
+          "seq": 65,
+          "at": "2026-12-02T04:11:29.653536+01:00",
+          "kind": "EFFECT_RECORDED",
+          "token": 2
+        }
+      ]
+    },
+    "duplicate_delivery": {
+      "fault": "duplicate_delivery",
+      "check": {
+        "attempt": 1,
+        "effects": 1,
+        "outbox": 1
+      },
+      "events": [
+        {
+          "seq": 66,
+          "at": "2026-12-02T04:11:29.727345+01:00",
+          "kind": "QUEUED",
+          "token": 0
+        },
+        {
+          "seq": 67,
+          "at": "2026-12-02T04:11:30.304251+01:00",
+          "kind": "LEASED",
+          "token": 1
+        },
+        {
+          "seq": 68,
+          "at": "2026-12-02T04:11:30.31491+01:00",
+          "kind": "RUNNING",
+          "token": 1
+        },
+        {
+          "seq": 69,
+          "at": "2026-12-02T04:11:30.358394+01:00",
+          "kind": "OUTBOX_COMMITTED",
+          "token": 1
+        },
+        {
+          "seq": 70,
+          "at": "2026-12-02T04:11:30.373253+01:00",
+          "kind": "EFFECT_RECORDED",
+          "token": 1
+        },
+        {
+          "seq": 71,
+          "at": "2026-12-02T04:11:30.382379+01:00",
+          "kind": "DUPLICATE_SUPPRESSED",
+          "token": 1
+        },
+        {
+          "seq": 72,
+          "at": "2026-12-02T04:11:30.393544+01:00",
+          "kind": "SUCCEEDED",
+          "token": 1
+        }
+      ]
+    },
+    "db_disconnect": {
+      "fault": "db_disconnect",
+      "check": {
+        "attempt": 2,
+        "effects": 1,
+        "outbox": 1
+      },
+      "events": [
+        {
+          "seq": 73,
+          "at": "2026-12-02T04:11:30.476869+01:00",
+          "kind": "QUEUED",
+          "token": 0
+        },
+        {
+          "seq": 74,
+          "at": "2026-12-02T04:11:30.990467+01:00",
+          "kind": "LEASED",
+          "token": 1
+        },
+        {
+          "seq": 75,
+          "at": "2026-12-02T04:11:31.005431+01:00",
+          "kind": "RUNNING",
+          "token": 1
+        },
+        {
+          "seq": 76,
+          "at": "2026-12-02T04:11:31.040617+01:00",
+          "kind": "DB_DISCONNECT",
+          "token": 1
+        },
+        {
+          "seq": 78,
+          "at": "2026-12-02T04:11:31.620668+01:00",
+          "kind": "LEASE_EXPIRED",
+          "token": 1
+        },
+        {
+          "seq": 79,
+          "at": "2026-12-02T04:11:31.621746+01:00",
+          "kind": "RETRY_WAIT",
+          "token": 1
+        },
+        {
+          "seq": 80,
+          "at": "2026-12-02T04:11:32.423625+01:00",
+          "kind": "LEASED",
+          "token": 2
+        },
+        {
+          "seq": 81,
+          "at": "2026-12-02T04:11:32.434329+01:00",
+          "kind": "RUNNING",
+          "token": 2
+        },
+        {
+          "seq": 82,
+          "at": "2026-12-02T04:11:32.485406+01:00",
+          "kind": "OUTBOX_COMMITTED",
+          "token": 2
+        },
+        {
+          "seq": 83,
+          "at": "2026-12-02T04:11:32.494739+01:00",
+          "kind": "SUCCEEDED",
+          "token": 2
+        },
+        {
+          "seq": 84,
+          "at": "2026-12-02T04:11:33.103673+01:00",
+          "kind": "EFFECT_RECORDED",
+          "token": 2
+        }
+      ]
+    },
+    "poison_job": {
+      "fault": "poison_job",
+      "check": {
+        "attempt": 3,
+        "effects": 0,
+        "outbox": 0
+      },
+      "events": [
+        {
+          "seq": 85,
+          "at": "2026-12-02T04:11:33.156032+01:00",
+          "kind": "QUEUED",
+          "token": 0
+        },
+        {
+          "seq": 86,
+          "at": "2026-12-02T04:11:33.635617+01:00",
+          "kind": "LEASED",
+          "token": 1
+        },
+        {
+          "seq": 87,
+          "at": "2026-12-02T04:11:33.646234+01:00",
+          "kind": "RUNNING",
+          "token": 1
+        },
+        {
+          "seq": 88,
+          "at": "2026-12-02T04:11:33.690197+01:00",
+          "kind": "RETRY_WAIT",
+          "token": 1
+        },
+        {
+          "seq": 89,
+          "at": "2026-12-02T04:11:34.31071+01:00",
+          "kind": "LEASED",
+          "token": 2
+        },
+        {
+          "seq": 90,
+          "at": "2026-12-02T04:11:34.321035+01:00",
+          "kind": "RUNNING",
+          "token": 2
+        },
+        {
+          "seq": 91,
+          "at": "2026-12-02T04:11:34.357826+01:00",
+          "kind": "RETRY_WAIT",
+          "token": 2
+        },
+        {
+          "seq": 92,
+          "at": "2026-12-02T04:11:35.005713+01:00",
+          "kind": "LEASED",
+          "token": 3
+        },
+        {
+          "seq": 93,
+          "at": "2026-12-02T04:11:35.017578+01:00",
+          "kind": "RUNNING",
+          "token": 3
+        },
+        {
+          "seq": 94,
+          "at": "2026-12-02T04:11:35.056802+01:00",
+          "kind": "DEAD_LETTER",
+          "token": 3
+        }
+      ]
+    }
+  }
+}

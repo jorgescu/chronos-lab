@@ -54,3 +54,7 @@ Scheduling results match the independent oracle. [Verification commands, release
 ## Public snapshot provenance
 
 This source snapshot is based on archived development revision `ec78051f1fb8802af54719a38a581c8ff03f6fb6`. The archived revision and historical tags cited above may not be reachable from the new public repository. Historical test and benchmark figures describe the recorded environment; hosted CI must be checked independently. No outbound open-source license has been assigned.
+
+## Perceptual Inspector
+
+Open [Chronos with the inspector](https://jorgescu.github.io/instruments/chronos-perception/) and expand **Perceptual Inspector** under the execution timeline. The ruler, scheduler state and optional sound follow the same replay cursor. [Perception Lab](https://jorgescu.github.io/instruments/perception-lab/) uses this engine alongside other computational experiments. See [Inspectable UI](inspectable-ui/README.md) for the event contract, reproduction commands and evidence.

@@ -1,0 +1,155 @@
+{
+  "trace": {
+    "schema": "science-trace/1",
+    "input": "762bf50cb1789ffd682ad5a5790712f28645f9a02515f0504fc9c292dee2c7ab",
+    "provider": "local deterministic",
+    "events": [
+      {
+        "calls": 0,
+        "code": "opened",
+        "operation": "read local specification",
+        "parent": null,
+        "seq": 1,
+        "stage": "state",
+        "state": "PENDING",
+        "tokens": 0,
+        "tool": null,
+        "hash": "e1847e772e2cf1590477c00d3fe3dd3bf73504625892d92319c7ff719bb8d63d"
+      },
+      {
+        "calls": 0,
+        "code": "started",
+        "operation": "read local specification",
+        "parent": 1,
+        "seq": 2,
+        "stage": "state",
+        "state": "RUNNING",
+        "tokens": 0,
+        "tool": null,
+        "hash": "0293a9070896627c73944e0e1f6ad7db4d8ab0d8ae2f32c9f3bd4bce793c5d90"
+      },
+      {
+        "calls": 0,
+        "code": "valid_observation",
+        "operation": "validate extraction",
+        "parent": 2,
+        "seq": 3,
+        "stage": "validator",
+        "state": "RUNNING",
+        "tokens": 0,
+        "tool": null,
+        "hash": "fad031d337f11490b4eae537419ffee2eceb33677db81e66c3c2fcd1007e1c44"
+      },
+      {
+        "calls": 0,
+        "code": "valid_observation",
+        "operation": "check formula",
+        "parent": 3,
+        "seq": 4,
+        "stage": "validator",
+        "state": "RUNNING",
+        "tokens": 0,
+        "tool": null,
+        "hash": "1e6f2ff0483d20ab58c30decf0149fa9f93ad4b397cdd786eef7815410df07a7"
+      },
+      {
+        "calls": 0,
+        "code": "begin_plan",
+        "operation": "compile experiment",
+        "parent": 4,
+        "seq": 5,
+        "stage": "runtime",
+        "state": "RUNNING",
+        "tokens": 0,
+        "tool": null,
+        "hash": "5602f4ce8d43b335fd719c43152113013f94684040fc2aa7090b49f6b3ced299"
+      },
+      {
+        "calls": 0,
+        "code": "allow_read",
+        "operation": "authorize backend",
+        "parent": 5,
+        "seq": 6,
+        "stage": "policy",
+        "state": "RUNNING",
+        "tokens": 0,
+        "tool": null,
+        "hash": "035e3b6c01b58a3e584bfaa411c61d0ac14669b3868fa765057bfb93b88d4c50"
+      },
+      {
+        "calls": 0,
+        "code": "await_tool",
+        "operation": "execute solver",
+        "parent": 6,
+        "seq": 7,
+        "stage": "state",
+        "state": "WAITING_TOOL",
+        "tokens": 0,
+        "tool": null,
+        "hash": "5b793a99057901644aaee2d6b498aca95475f9d8e4b918e9a3600331cf139a10"
+      },
+      {
+        "calls": 1,
+        "code": "dispatch",
+        "operation": "execute solver",
+        "parent": 7,
+        "seq": 8,
+        "stage": "tool",
+        "state": "WAITING_TOOL",
+        "tokens": 0,
+        "tool": null,
+        "hash": "f5b40554539b6eb07e952825c6f8f2155c24b774a6fda4200606c9363d8029b7"
+      },
+      {
+        "calls": 1,
+        "code": "resume",
+        "operation": "execute solver",
+        "parent": 8,
+        "seq": 9,
+        "stage": "state",
+        "state": "RUNNING",
+        "tokens": 0,
+        "tool": null,
+        "hash": "fb59dfa86049f4e98f3b15fcf50e8f58facfbaca0299c27c4901bba14cc1e524"
+      },
+      {
+        "calls": 1,
+        "code": "valid_observation",
+        "operation": "parse observations",
+        "parent": 9,
+        "seq": 10,
+        "stage": "validator",
+        "state": "RUNNING",
+        "tokens": 0,
+        "tool": null,
+        "hash": "c26d6b67d82d1665b7f061bdae4b4a2f512ce56a36fa17044d3ed1b3861675da"
+      },
+      {
+        "calls": 1,
+        "code": "evidence_present",
+        "operation": "compare evidence",
+        "parent": 10,
+        "seq": 11,
+        "stage": "validator",
+        "state": "RUNNING",
+        "tokens": 0,
+        "tool": null,
+        "hash": "ff8a3ca3461d13a17456dcc57071c127266bf18d653af069739a77c6ff14b722"
+      },
+      {
+        "calls": 1,
+        "code": "complete",
+        "operation": "assemble manifest",
+        "parent": 11,
+        "seq": 12,
+        "stage": "state",
+        "state": "SUCCEEDED",
+        "tokens": 0,
+        "tool": null,
+        "hash": "2e6203a06ecf41d1265bcc48f2a9616bd958c696aa0d431734ae3de35b134759"
+      }
+    ]
+  },
+  "status": "PARTIALLY REPRODUCED",
+  "discrepancies": 3
+}

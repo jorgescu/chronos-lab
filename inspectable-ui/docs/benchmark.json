@@ -1,0 +1,63 @@
+{
+  "node": "v24.22.3",
+  "chromium": "158.0.8127.0",
+  "sizes": {
+    "perception.html": [
+      81351,
+      31596
+    ],
+    "inspectable-ui.js": [
+      19112,
+      8713
+    ],
+    "app.js": [
+      248075,
+      79561
+    ],
+    "app.css": [
+      15068,
+      4777
+    ]
+  },
+  "rows": [
+    {
+      "n": 1000,
+      "ms": 3.756,
+      "eventsPerS": 266239,
+      "heapDelta": 205440
+    },
+    {
+      "n": 10000,
+      "ms": 30.744,
+      "eventsPerS": 325264,
+      "heapDelta": 3594808
+    },
+    {
+      "n": 60000,
+      "ms": 160.105,
+      "eventsPerS": 374754,
+      "heapDelta": 19065744
+    }
+  ],
+  "scheduling": {
+    "n": 4971,
+    "engineMs": 2.584,
+    "adaptMs": 18.404,
+    "seeks1000Ms": 3.822
+  },
+  "audio": {
+    "offlineMs": 148,
+    "bytes": 1049004
+  },
+  "ui": {
+    "n": 7200,
+    "domMs": 38.69999999925494,
+    "p95SeekLayoutMs": 3,
+    "p95FrameMs": 16.8,
+    "gapsOver25ms": 52,
+    "longTasks": 8,
+    "wrong": 0,
+    "nodes0": 437,
+    "nodes1": 442
+  }
+}

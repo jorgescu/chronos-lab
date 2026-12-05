@@ -786,6 +786,7 @@ function App() {
                       </b>{" "}
                       {events[idx]?.taskId} {events[idx]?.reason}
                     </div>
+                    <Perception scenario={s} result={r} player={player} />
                   </section>
                   <div className="pair">
                     <section className="panel">
@@ -930,3 +931,5 @@ function App() {
   );
 }
 createRoot(document.getElementById("root")).render(<App />);
+
+import { Perception } from "./perception.jsx";

@@ -26,6 +26,7 @@ const notices = await Promise.all(
       n + "\n" + (await readFile("node_modules/" + n + "/LICENSE", "utf8")),
   ),
 );
+notices.push("Bencho\n" + await readFile("inspectable-ui/BENCHO-LICENSE", "utf8"));
 await writeFile("dist/THIRD_PARTY.txt", notices.join("\n\n"));
 if (process.argv[2]) {
   const [html, js, css, worker] = await Promise.all(
