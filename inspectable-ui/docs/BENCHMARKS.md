@@ -27,6 +27,6 @@ Input generation is excluded. Heap deltas are process-level estimates. On the 30
 
 This stress run spans about two minutes. Frame gaps are a proxy for missed refreshes. The variable ruler length affects node counts. The page observer includes startup and offline audio work. Physical dropped frames, hardware input latency, live audio callback load, underruns and multi-hour stability are unmeasured.
 
-The measured lab was 31,596 bytes gzip before inserting these results into its benchmark panel. Final lab HTML is 81,538 bytes or 31,713 gzip. The ESM bundle is 8,713 bytes gzip. Chronos JS + CSS grew from 245,128 to 263,143 uncompressed bytes (+7.35%). The worker is unchanged.
+The measured lab was 31,596 bytes gzip before inserting these results into its benchmark panel. After the benchmark panel update and moving deadline glyphs above waits, final lab HTML is 81,577 bytes or 31,741 gzip. The ESM bundle is 8,713 bytes gzip. Chronos JS + CSS grew from 245,128 to 263,143 uncompressed bytes (+7.35%). The worker is unchanged.
 
 Enforced budgets are ≤32 KiB lab and ≤10 KiB module gzip, plus zero selection mismatches. Diagnostic targets for this environment are p95 seek below 8 ms and p95 frame interval below 20 ms. These targets leave headroom under a 60 Hz refresh budget and are not guarantees across devices.

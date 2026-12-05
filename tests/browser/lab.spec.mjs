@@ -171,6 +171,8 @@ test("trace interventions, semantic parents, trial and assemblies", async ({
   await end();
   await expect(detail).toContainText("Retries0");
   await station(3);
+  await p.locator("#plot svg g").filter({ hasText: "Miss · H#1" }).click();
+  await expect(detail).toContainText("deadline missed");
   await option("Protocol", "inherit");
   await expect(detail).toContainText("Parent");
   await option("Source", "Two locks");

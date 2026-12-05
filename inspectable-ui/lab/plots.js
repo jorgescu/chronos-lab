@@ -88,6 +88,7 @@ function lanes(box, d, e, seek, w, zoom) {
     line(g, x(t), 20, x(t), height, "#434049", "3 4");
     label(g, x(t), 14, fmt(t));
   }
+  const alerts = [];
   for (const data of runs) {
     const { result: r, scenario: s, trace } = data,
       main = data === d;
@@ -163,6 +164,7 @@ function lanes(box, d, e, seek, w, zoom) {
           const marker = svg(g, "g", {
             transform: "translate(" + x(row.timestamp) + " " + (y + 12) + ")",
           });
+          alerts.push(marker);
           svg(marker, "circle", { r: 9, fill: "#50152d", stroke: "#ff81a6" });
           svg(marker, "path", {
             d: "M-3.5 -3.5L3.5 3.5 M3.5 -3.5L-3.5 3.5",
@@ -178,6 +180,8 @@ function lanes(box, d, e, seek, w, zoom) {
     y += 8;
   }
 
+  // A miss during a wait precedes unblock in the log. Paint it above the wait and cursor.
+  g.append(...alerts);
   const text =
     d.scenario.policy === "FP" ? "Hatch = blocked" : "# = job number";
   box.append(

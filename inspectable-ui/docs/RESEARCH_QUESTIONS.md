@@ -21,4 +21,15 @@ Use distinct matched traces, counterbalanced modalities and an accessible fallba
 - `#sound` starts silent. Choose Agent, enable sound and audition denial. For a timed sequence select the first event, 4 events/s, export WAV, and start forward playback.
 - `#compare` keeps the selected index when switching representations. Use Present and optional fullscreen to hide page navigation.
 
-Record at a fixed viewport with an external recorder. WAV uses an exact ordinal grid. Interactive playback can lag on busy devices. No camera automation, music, video file or synchronization guarantee is supplied.
+Record at a fixed viewport with an external recorder. WAV uses an exact ordinal grid. Interactive playback can lag on busy devices. The optional capture command below uses a fixed composition and a common ordinal grid.
+
+## Render a captioned visual sequence
+
+The capture script needs Playwright Chromium and FFmpeg with libx264 and AAC. From the repository root, run the following with an unused output path.
+
+```sh
+node inspectable-ui/build.mjs
+node inspectable-ui/capture.mjs dist/Perception-Lab-Contention.mp4
+```
+
+The portrait sequence uses the actual lab SVG and inspector at events 0–17 of each fixed-priority run. Assertions check both unlock and finish times before capture. English captions establish the question and contrast the two outcomes. Silent holds occupy additional half-second slots for reading. Tone onsets follow the same slot schedule. These cuts are editorial time. Each frame labels simulation time independently. The output has captions and event tones only. Fonts and encoding can vary by machine.
