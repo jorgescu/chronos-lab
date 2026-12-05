@@ -13,6 +13,7 @@ case "${1:-core}" in
   integration)
     if [[ -z "${BROWSER_EXECUTABLE:-}" ]]; then npx --no-install playwright install --with-deps chromium; fi
     npx --no-install playwright test
+    npm run test:design
     ;;
   *) echo "Unknown verification lane" >&2; exit 64 ;;
 esac

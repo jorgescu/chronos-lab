@@ -200,10 +200,17 @@ function Editor({ s, onApply, onPreset, onImport, onExport, report }) {
       <div className="asideHead">
         <Icon name="layer" />
         <h2>Scenario setup</h2>
+        <button
+          className="jump"
+          onClick={() => document.getElementById("policy-" + s.policy).focus()}
+        >
+          Back to results
+        </button>
       </div>
       <label className="field">
         Scenario
         <select
+          id="scenario"
           value={
             presets.some(
               (p) =>
@@ -711,10 +718,11 @@ function App() {
                   <span className="kicker">ACTIVE SCENARIO</span>
                   <h2>{s.name || "Custom scenario"}</h2>
                 </div>
-                <div className="seg" aria-label="Scheduling policy">
+                <div className="seg" role="group" aria-label="Scheduling policy">
                   {Object.keys(policies).map((p) => (
                     <button
                       key={p}
+                      id={"policy-" + p}
                       aria-pressed={p === s.policy}
                       title={policies[p]}
                       onClick={() => apply({ ...s, policy: p })}
@@ -723,6 +731,12 @@ function App() {
                     </button>
                   ))}
                 </div>
+                <button
+                  className="jump"
+                  onClick={() => document.getElementById("scenario").focus()}
+                >
+                  Edit tasks
+                </button>
               </div>
               {r ? (
                 <>
@@ -849,7 +863,7 @@ function App() {
                   <section className="panel">
                     <div className="sectionline">
                       <h2>Trace explorer</h2>
-                      <div className="seg">
+                      <div className="seg" role="group" aria-label="Trace detail">
                         {["Guided", "Expert"].map((x) => (
                           <button
                             key={x}
@@ -862,7 +876,8 @@ function App() {
                       </div>
                     </div>
                     {view === "Expert" && <Analysis s={s} r={r} />}
-                    <div className="scroll">
+                    <div className="scroll" role="region" aria-label="Trace events" tabIndex={0}>
+                      <span className="scroll-hint">Scroll across to read each decision →</span>
                       <table>
                         <thead>
                           <tr>
@@ -919,7 +934,7 @@ function App() {
       </main>
       <footer>
         Chronos Lab{" "}
-        {location.protocol.startsWith("http") && (
+        {process.env.NODE_ENV !== "development" && location.protocol.startsWith("http") && (
           <a className="buildlink" href="./release.json">
             Build record
           </a>

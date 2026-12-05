@@ -2,7 +2,7 @@
   position: relative;
   width: 100%;
   min-width: 0;
-  color: #173b40;
+  color: var(--color-ink);
 }
 .chronos-chart-svg {
   display: block;
@@ -13,38 +13,28 @@
   outline-offset: 3px;
 }
 .chronos-chart-svg:focus-visible {
-  outline: 2px solid #14766c;
-  border-radius: 4px;
+  outline: var(--border-width-focus) solid var(--color-focus);
+  border-radius: var(--radius-control);
 }
 .chronos-chart-svg .chronos-axis {
-  font:
-    11px ui-monospace,
-    SFMono-Regular,
-    Consolas,
-    monospace;
-  fill: #52696d;
+  font: 12px var(--font-mono);
+  fill: var(--color-muted);
 }
 .chronos-chart-svg .chronos-lane-name {
-  font:
-    600 12px ui-monospace,
-    SFMono-Regular,
-    Consolas,
-    monospace;
+  font: var(--weight-label) 12px var(--font-mono);
 }
 .chronos-chart-legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem 1rem;
-  margin: 0.5rem 0 0;
-  font:
-    500 0.78rem/1.35 system-ui,
-    sans-serif;
-  color: #405b60;
+  gap: var(--space-field) var(--space-panel);
+  margin: var(--space-field) 0 0;
+  font: 500 var(--font-size-caption)/var(--line-height-compact) var(--font-sans);
+  color: var(--color-label);
 }
 .chronos-chart-key {
   display: inline-flex;
   align-items: center;
-  gap: 0.38rem;
+  gap: var(--space-inline);
 }
 .chronos-chart-symbol {
   box-sizing: border-box;
@@ -55,34 +45,38 @@
 }
 .chronos-mark-run {
   border-radius: 1.5px;
-  background: #14766c;
+  background: var(--color-lane-1);
 }
 .chronos-mark-ready {
   height: 0;
-  border-bottom: 2px dotted #406b65;
+  border-bottom: 2px dotted var(--color-label);
 }
 .chronos-mark-block {
-  border: 1px solid #a36945;
-  background: repeating-linear-gradient(130deg, #f9e7d4 0 2px, #a36945 2px 3px);
+  border: var(--border-width-rule) solid var(--color-blocked);
+  background: repeating-linear-gradient(
+    130deg,
+    var(--color-blocked-fill) 0 2px,
+    var(--color-blocked) 2px 3px
+  );
 }
 .chronos-mark-release {
   width: 0;
   height: 0;
   border-left: 4px solid transparent;
   border-right: 4px solid transparent;
-  border-top: 6px solid #3f5b5f;
+  border-top: 6px solid var(--color-release);
 }
 .chronos-mark-deadline,
 .chronos-mark-miss {
   width: 7px;
   height: 7px;
   transform: rotate(45deg);
-  border: 1.5px solid #6d8184;
-  background: white;
+  border: 1.5px solid var(--color-deadline);
+  background: var(--color-panel);
 }
 .chronos-mark-miss {
-  border-color: #a23235;
-  background: #a23235;
+  border-color: var(--color-miss);
+  background: var(--color-miss);
 }
 .chronos-chart-tip {
   position: absolute;
@@ -90,13 +84,11 @@
   bottom: 0.1rem;
   pointer-events: none;
   max-width: min(19rem, 94%);
-  padding: 0.4rem 0.55rem;
-  border-radius: 4px;
-  background: #183c41;
-  color: white;
-  font:
-    500 0.78rem/1.35 system-ui,
-    sans-serif;
+  padding: var(--space-inline) var(--space-field);
+  border-radius: var(--radius-control);
+  background: var(--color-ink);
+  color: var(--color-on-accent);
+  font: 500 var(--font-size-caption)/var(--line-height-compact) var(--font-sans);
   box-shadow: 0 2px 8px #173a3e26;
 }
 .chronos-chart-tip[hidden] {
@@ -114,8 +106,6 @@
 }
 .chronos-chart-note,
 .chronos-chart-empty {
-  font:
-    0.83rem/1.45 system-ui,
-    sans-serif;
-  color: #52686d;
+  font: var(--font-size-caption)/1.45 var(--font-sans);
+  color: var(--color-muted);
 }
