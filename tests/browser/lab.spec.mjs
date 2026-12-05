@@ -35,11 +35,32 @@ test("event correspondence, counterfactual, highlight, pause and reverse", async
     name = p.locator(".evname");
   await expect(name).toHaveText("deadline missed");
   const svg = p.locator("#plot svg");
-  const original = await svg.screenshot();
+  // Compare the same origin and raster scale. Scrolling a fractional
+  // layout into view can round the clip differently between snapshots.
+  await p.setViewportSize({ width: 1280, height: 1500 });
+  const capture = async () => {
+    await p.mouse.move(0, 0);
+    await p.evaluate(async () => {
+      window.scrollTo(0, 0);
+      await document.fonts.ready;
+      await new Promise(requestAnimationFrame);
+      await new Promise(requestAnimationFrame);
+    });
+    const geometry = await svg.evaluate((g) => g.outerHTML);
+    const bytes = await svg.screenshot({
+      animations: "disabled",
+      scale: "css",
+    });
+    return { geometry, bytes };
+  };
+  const original = await capture();
   await p.getByText("Previous for job").click();
   await expect(name).toHaveText("preempt");
   await p.getByText("Next !").click();
-  expect(await svg.screenshot()).toEqual(original);
+  await expect(name).toHaveText("deadline missed");
+  const restored = await capture();
+  expect(restored.geometry).toEqual(original.geometry);
+  expect(restored.bytes.equals(original.bytes)).toBe(true);
   await p.getByLabel("Policy").selectOption("EDF");
   await expect(svg).toContainText("EDF / inspect");
   await slider.press("End");

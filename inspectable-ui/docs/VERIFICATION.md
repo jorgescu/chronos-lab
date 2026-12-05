@@ -30,3 +30,9 @@ Set both `BROWSER_EXECUTABLE` and `CHRONOS_CHROMIUM` to a local executable to sk
 The combined scheduler digest is `655b014b9c5007ce780358b8420f47e9adcebade6843867b9ea49f796686dd55`. This applies only to the 30 fixed runs. The independent oracle excludes locking. Separate tests cover donation and blocking.
 
 Initial checks failed with an absent system browser binary, missing Git metadata in the QA copy, an incorrect assumed journal shape, relative esbuild paths and ambiguous test selectors. The component-specific note had no React component name. The smoke now verifies its actual CSS target and compact layout. These issues were corrected and the affected checks rerun. See [benchmarks](BENCHMARKS.md) for frame gaps and overhead. Hosted checks and publication receipts vary independently of this local report.
+
+## Hosted release checks
+
+[The first hosted browser run](https://github.com/jorgescu/chronos-lab/actions/runs/47497633332) failed the byte-for-byte visual return comparison. Seven of eight scenarios passed. A follow-up uses a fixed viewport and scroll origin, waits for fonts and two frames, and checks SVG markup as well as screenshot equality. The focused check passed five consecutive times locally. The change affects tests and documentation only. See [hosted CI](https://github.com/jorgescu/chronos-lab/actions/workflows/ci.yml) for subsequent results.
+
+[Pages run 47497742684](https://github.com/jorgescu/jorgescu.github.io/actions/runs/47497742684) retrieved both public standalone files, the ES module and stylesheet without authentication. SHA-256 values matched the staged manifest. Links on all five affected portfolio pages and the position of the essay passed the anonymous checks.
