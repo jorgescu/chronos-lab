@@ -182,3 +182,11 @@ test("release record and offline simulation exclude QA tools", async (t) => {
   ).toHaveCount(0);
   assert.deepEqual(calls, []);
 });
+
+test("light workbench projection matches IDS 1.0.0", async () => {
+  const bytes = await readFile("apps/web/ids.css");
+  assert.equal(
+    createHash("sha256").update(bytes).digest("hex"),
+    "575da573671033b97893e7f80bb9931239e49f50134337e7278bdc0c380da1a4",
+  );
+});

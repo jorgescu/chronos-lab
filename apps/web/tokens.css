@@ -1,3 +1,4 @@
+@import "./ids.css";
 :root {
   /* Surfaces, foregrounds and controls */
   --color-page: #f3f6f3;
@@ -30,34 +31,16 @@
   --color-error-fill: #fff0eb;
 
   /* Shared by SVG presentation attributes, legend and editor swatches. */
-  --color-lane-1: #14766c;
-  --color-lane-2: #aa542c;
-  --color-lane-3: #7861a1;
-  --color-lane-4: #326f96;
-  --color-lane-5: #8e496e;
-  --color-lane-6: #687a39;
-  --color-idle: #e5edeb;
-  --color-release: #3f5b5f;
-  --color-deadline: #6d8184;
-  --color-miss: #a23235;
-  --color-blocked: #9a542d;
   --color-blocked-fill: #f7e3cf;
 
-  --space-tight: 0.25rem;
   --space-inline: 0.375rem;
-  --space-field: 0.5rem;
-  --space-group: 0.75rem;
-  --space-panel: 1rem;
   --space-inset: 1.25rem;
-  --space-section: 1.5rem;
 
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
   --font-mono:
     "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
-  --font-size-caption: 0.8125rem;
   --font-size-control: 0.875rem;
   --font-size-copy: 0.9375rem;
-  --font-size-body: 1rem;
   --font-size-section: 1.125rem;
   --font-size-panel-title: 1.25rem;
   --font-size-title: clamp(2rem, 4.1vw, 3.8rem);
@@ -70,7 +53,6 @@
   --radius-control: 6px;
   --radius-panel: 12px;
   --radius-pill: 20px;
-  --border-width-rule: 1px;
   --border-width-focus: 3px;
   --opacity-disabled: 0.52;
 
