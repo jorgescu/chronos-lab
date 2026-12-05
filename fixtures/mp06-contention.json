@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "name": "MP-06 \u00b7 contention",
+  "policy": "FP",
+  "unit": "us",
+  "horizon": 3000001,
+  "protocol": "plain",
+  "tasks": [
+    {
+      "id": "A",
+      "T": 250000,
+      "C": 20000,
+      "D": 250000,
+      "offset": 250000,
+      "priority": 3
+    },
+    {
+      "id": "B",
+      "T": 1000000,
+      "C": 320000,
+      "D": 1000000,
+      "offset": 1000000,
+      "priority": 2
+    },
+    {
+      "id": "C",
+      "T": 750000,
+      "C": 35000,
+      "D": 750000,
+      "offset": 750000,
+      "priority": 1
+    }
+  ]
+}

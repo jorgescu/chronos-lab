@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+mkdir -p .ci-output
+case "${1:-core}" in
+  core)
+    npm ci --no-audit --no-fund
+    while IFS= read -r -d '' src; do node --check "$src"; done < <(git ls-files -z '*.js' '*.mjs' '*.cjs' ':!dist/**' ':!**/runtime.js')
+    npm run typecheck
+    npm test
+    npm run build
+    ;;
+  integration)
+    if [[ -z "${BROWSER_EXECUTABLE:-}" ]]; then npx --no-install playwright install --with-deps chromium; fi
+    npx --no-install playwright test
+    ;;
+  *) echo "Unknown verification lane" >&2; exit 64 ;;
+esac

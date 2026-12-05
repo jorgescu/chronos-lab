@@ -1,0 +1,12 @@
+{
+  "project": "chronos",
+  "seed": 49420,
+  "inputs": [
+    "fixtures/crossover.json",
+    "tests/oracle.py"
+  ],
+  "warmup": 5,
+  "blocks": 35,
+  "horizon": 100000,
+  "tasks": 12
+}

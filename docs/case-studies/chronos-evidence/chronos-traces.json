@@ -1,0 +1,874 @@
+{
+  "producer_sha": "5b313d99abfd44ea814d183ce1022f9b2d7c54a3",
+  "fixture_sha256": "497bf96a7e298d83fc5598c24c013ed23d7f06a370728225330bbd8a3993d336",
+  "unit": "logical ticks",
+  "horizon": 35,
+  "baseline": {
+    "RM": {
+      "segments": [
+        {
+          "start": 0,
+          "end": 2,
+          "id": "A",
+          "seq": 1
+        },
+        {
+          "start": 2,
+          "end": 5,
+          "id": "B",
+          "seq": 1
+        },
+        {
+          "start": 5,
+          "end": 7,
+          "id": "A",
+          "seq": 2
+        },
+        {
+          "start": 7,
+          "end": 8,
+          "id": "B",
+          "seq": 1
+        },
+        {
+          "start": 8,
+          "end": 10,
+          "id": "B",
+          "seq": 2
+        },
+        {
+          "start": 10,
+          "end": 12,
+          "id": "A",
+          "seq": 3
+        },
+        {
+          "start": 12,
+          "end": 14,
+          "id": "B",
+          "seq": 2
+        },
+        {
+          "start": 14,
+          "end": 15,
+          "id": "B",
+          "seq": 3
+        },
+        {
+          "start": 15,
+          "end": 17,
+          "id": "A",
+          "seq": 4
+        },
+        {
+          "start": 17,
+          "end": 20,
+          "id": "B",
+          "seq": 3
+        },
+        {
+          "start": 20,
+          "end": 22,
+          "id": "A",
+          "seq": 5
+        },
+        {
+          "start": 22,
+          "end": 25,
+          "id": "B",
+          "seq": 4
+        },
+        {
+          "start": 25,
+          "end": 27,
+          "id": "A",
+          "seq": 6
+        },
+        {
+          "start": 27,
+          "end": 28,
+          "id": "B",
+          "seq": 4
+        },
+        {
+          "start": 28,
+          "end": 30,
+          "id": "B",
+          "seq": 5
+        },
+        {
+          "start": 30,
+          "end": 32,
+          "id": "A",
+          "seq": 7
+        },
+        {
+          "start": 32,
+          "end": 34,
+          "id": "B",
+          "seq": 5
+        }
+      ],
+      "analysis": {
+        "utilization": 0.9714285714285714,
+        "rmBound": 0.8284271247461901,
+        "rmTest": "inconclusive",
+        "edfTest": "feasible",
+        "rta": [
+          {
+            "id": "A",
+            "D": 5,
+            "status": "within",
+            "value": 2,
+            "steps": [
+              2
+            ]
+          },
+          {
+            "id": "B",
+            "D": 7,
+            "status": "exceeds",
+            "value": 8,
+            "steps": [
+              4,
+              6,
+              8
+            ]
+          }
+        ],
+        "rtaNote": "Independent critical-instant bound; fixed offsets can be less demanding."
+      },
+      "jobs": [
+        {
+          "id": "A",
+          "seq": 1,
+          "nominal": 0,
+          "release": 0,
+          "deadline": 5,
+          "finish": 2,
+          "start": 0,
+          "executed": 2,
+          "blockedFor": 0
+        },
+        {
+          "id": "A",
+          "seq": 2,
+          "nominal": 5,
+          "release": 5,
+          "deadline": 10,
+          "finish": 7,
+          "start": 5,
+          "executed": 2,
+          "blockedFor": 0
+        },
+        {
+          "id": "A",
+          "seq": 3,
+          "nominal": 10,
+          "release": 10,
+          "deadline": 15,
+          "finish": 12,
+          "start": 10,
+          "executed": 2,
+          "blockedFor": 0
+        },
+        {
+          "id": "A",
+          "seq": 4,
+          "nominal": 15,
+          "release": 15,
+          "deadline": 20,
+          "finish": 17,
+          "start": 15,
+          "executed": 2,
+          "blockedFor": 0
+        },
+        {
+          "id": "A",
+          "seq": 5,
+          "nominal": 20,
+          "release": 20,
+          "deadline": 25,
+          "finish": 22,
+          "start": 20,
+          "executed": 2,
+          "blockedFor": 0
+        },
+        {
+          "id": "A",
+          "seq": 6,
+          "nominal": 25,
+          "release": 25,
+          "deadline": 30,
+          "finish": 27,
+          "start": 25,
+          "executed": 2,
+          "blockedFor": 0
+        },
+        {
+          "id": "A",
+          "seq": 7,
+          "nominal": 30,
+          "release": 30,
+          "deadline": 35,
+          "finish": 32,
+          "start": 30,
+          "executed": 2,
+          "blockedFor": 0
+        },
+        {
+          "id": "B",
+          "seq": 1,
+          "nominal": 0,
+          "release": 0,
+          "deadline": 7,
+          "finish": 8,
+          "start": 2,
+          "executed": 4,
+          "blockedFor": 0
+        },
+        {
+          "id": "B",
+          "seq": 2,
+          "nominal": 7,
+          "release": 7,
+          "deadline": 14,
+          "finish": 14,
+          "start": 8,
+          "executed": 4,
+          "blockedFor": 0
+        },
+        {
+          "id": "B",
+          "seq": 3,
+          "nominal": 14,
+          "release": 14,
+          "deadline": 21,
+          "finish": 20,
+          "start": 14,
+          "executed": 4,
+          "blockedFor": 0
+        },
+        {
+          "id": "B",
+          "seq": 4,
+          "nominal": 21,
+          "release": 21,
+          "deadline": 28,
+          "finish": 28,
+          "start": 22,
+          "executed": 4,
+          "blockedFor": 0
+        },
+        {
+          "id": "B",
+          "seq": 5,
+          "nominal": 28,
+          "release": 28,
+          "deadline": 35,
+          "finish": 34,
+          "start": 28,
+          "executed": 4,
+          "blockedFor": 0
+        }
+      ],
+      "misses": 1,
+      "busy": 34,
+      "preemptions": 5,
+      "end": 34,
+      "events_first_eight": [
+        {
+          "time": 0,
+          "event": "release",
+          "taskId": "A",
+          "seq": 1,
+          "reason": "Job enters the ready queue."
+        },
+        {
+          "time": 0,
+          "event": "release",
+          "taskId": "B",
+          "seq": 1,
+          "reason": "Job enters the ready queue."
+        },
+        {
+          "time": 0,
+          "event": "dispatch",
+          "taskId": "A",
+          "seq": 1,
+          "reason": "Selected by RM at this scheduling instant."
+        },
+        {
+          "time": 2,
+          "event": "finish",
+          "taskId": "A",
+          "seq": 1,
+          "reason": "Execution budget exhausted."
+        },
+        {
+          "time": 2,
+          "event": "dispatch",
+          "taskId": "B",
+          "seq": 1,
+          "reason": "Selected by RM at this scheduling instant."
+        },
+        {
+          "time": 5,
+          "event": "deadline_met",
+          "taskId": "A",
+          "seq": 1,
+          "reason": "Job already completed by its deadline."
+        },
+        {
+          "time": 5,
+          "event": "release",
+          "taskId": "A",
+          "seq": 2,
+          "reason": "Job enters the ready queue."
+        },
+        {
+          "time": 5,
+          "event": "preempt",
+          "taskId": "B",
+          "seq": 1,
+          "reason": "CPU reassigned to A#2."
+        },
+        {
+          "time": 5,
+          "event": "dispatch",
+          "taskId": "A",
+          "seq": 2,
+          "reason": "Selected by RM at this scheduling instant."
+        },
+        {
+          "time": 7,
+          "event": "finish",
+          "taskId": "A",
+          "seq": 2,
+          "reason": "Execution budget exhausted."
+        },
+        {
+          "time": 7,
+          "event": "deadline_missed",
+          "taskId": "B",
+          "seq": 1,
+          "reason": "Absolute deadline reached with unfinished work."
+        },
+        {
+          "time": 7,
+          "event": "release",
+          "taskId": "B",
+          "seq": 2,
+          "reason": "Job enters the ready queue."
+        },
+        {
+          "time": 7,
+          "event": "resume",
+          "taskId": "B",
+          "seq": 1,
+          "reason": "Selected by RM at this scheduling instant."
+        },
+        {
+          "time": 8,
+          "event": "finish",
+          "taskId": "B",
+          "seq": 1,
+          "reason": "Execution budget exhausted."
+        },
+        {
+          "time": 8,
+          "event": "dispatch",
+          "taskId": "B",
+          "seq": 2,
+          "reason": "Selected by RM at this scheduling instant."
+        }
+      ]
+    },
+    "EDF": {
+      "segments": [
+        {
+          "start": 0,
+          "end": 2,
+          "id": "A",
+          "seq": 1
+        },
+        {
+          "start": 2,
+          "end": 6,
+          "id": "B",
+          "seq": 1
+        },
+        {
+          "start": 6,
+          "end": 8,
+          "id": "A",
+          "seq": 2
+        },
+        {
+          "start": 8,
+          "end": 12,
+          "id": "B",
+          "seq": 2
+        },
+        {
+          "start": 12,
+          "end": 14,
+          "id": "A",
+          "seq": 3
+        },
+        {
+          "start": 14,
+          "end": 15,
+          "id": "B",
+          "seq": 3
+        },
+        {
+          "start": 15,
+          "end": 17,
+          "id": "A",
+          "seq": 4
+        },
+        {
+          "start": 17,
+          "end": 20,
+          "id": "B",
+          "seq": 3
+        },
+        {
+          "start": 20,
+          "end": 22,
+          "id": "A",
+          "seq": 5
+        },
+        {
+          "start": 22,
+          "end": 26,
+          "id": "B",
+          "seq": 4
+        },
+        {
+          "start": 26,
+          "end": 28,
+          "id": "A",
+          "seq": 6
+        },
+        {
+          "start": 28,
+          "end": 32,
+          "id": "B",
+          "seq": 5
+        },
+        {
+          "start": 32,
+          "end": 34,
+          "id": "A",
+          "seq": 7
+        }
+      ],
+      "analysis": {
+        "utilization": 0.9714285714285714,
+        "rmBound": 0.8284271247461901,
+        "rmTest": "outside assumptions",
+        "edfTest": "feasible",
+        "rta": [],
+        "rtaNote": "Requires fixed, distinct priorities, constrained deadlines, zero jitter and independent tasks."
+      },
+      "jobs": [
+        {
+          "id": "A",
+          "seq": 1,
+          "nominal": 0,
+          "release": 0,
+          "deadline": 5,
+          "finish": 2,
+          "start": 0,
+          "executed": 2,
+          "blockedFor": 0
+        },
+        {
+          "id": "A",
+          "seq": 2,
+          "nominal": 5,
+          "release": 5,
+          "deadline": 10,
+          "finish": 8,
+          "start": 6,
+          "executed": 2,
+          "blockedFor": 0
+        },
+        {
+          "id": "A",
+          "seq": 3,
+          "nominal": 10,
+          "release": 10,
+          "deadline": 15,
+          "finish": 14,
+          "start": 12,
+          "executed": 2,
+          "blockedFor": 0
+        },
+        {
+          "id": "A",
+          "seq": 4,
+          "nominal": 15,
+          "release": 15,
+          "deadline": 20,
+          "finish": 17,
+          "start": 15,
+          "executed": 2,
+          "blockedFor": 0
+        },
+        {
+          "id": "A",
+          "seq": 5,
+          "nominal": 20,
+          "release": 20,
+          "deadline": 25,
+          "finish": 22,
+          "start": 20,
+          "executed": 2,
+          "blockedFor": 0
+        },
+        {
+          "id": "A",
+          "seq": 6,
+          "nominal": 25,
+          "release": 25,
+          "deadline": 30,
+          "finish": 28,
+          "start": 26,
+          "executed": 2,
+          "blockedFor": 0
+        },
+        {
+          "id": "A",
+          "seq": 7,
+          "nominal": 30,
+          "release": 30,
+          "deadline": 35,
+          "finish": 34,
+          "start": 32,
+          "executed": 2,
+          "blockedFor": 0
+        },
+        {
+          "id": "B",
+          "seq": 1,
+          "nominal": 0,
+          "release": 0,
+          "deadline": 7,
+          "finish": 6,
+          "start": 2,
+          "executed": 4,
+          "blockedFor": 0
+        },
+        {
+          "id": "B",
+          "seq": 2,
+          "nominal": 7,
+          "release": 7,
+          "deadline": 14,
+          "finish": 12,
+          "start": 8,
+          "executed": 4,
+          "blockedFor": 0
+        },
+        {
+          "id": "B",
+          "seq": 3,
+          "nominal": 14,
+          "release": 14,
+          "deadline": 21,
+          "finish": 20,
+          "start": 14,
+          "executed": 4,
+          "blockedFor": 0
+        },
+        {
+          "id": "B",
+          "seq": 4,
+          "nominal": 21,
+          "release": 21,
+          "deadline": 28,
+          "finish": 26,
+          "start": 22,
+          "executed": 4,
+          "blockedFor": 0
+        },
+        {
+          "id": "B",
+          "seq": 5,
+          "nominal": 28,
+          "release": 28,
+          "deadline": 35,
+          "finish": 32,
+          "start": 28,
+          "executed": 4,
+          "blockedFor": 0
+        }
+      ],
+      "misses": 0,
+      "busy": 34,
+      "preemptions": 1,
+      "end": 34,
+      "events_first_eight": [
+        {
+          "time": 0,
+          "event": "release",
+          "taskId": "A",
+          "seq": 1,
+          "reason": "Job enters the ready queue."
+        },
+        {
+          "time": 0,
+          "event": "release",
+          "taskId": "B",
+          "seq": 1,
+          "reason": "Job enters the ready queue."
+        },
+        {
+          "time": 0,
+          "event": "dispatch",
+          "taskId": "A",
+          "seq": 1,
+          "reason": "Selected by EDF at this scheduling instant."
+        },
+        {
+          "time": 2,
+          "event": "finish",
+          "taskId": "A",
+          "seq": 1,
+          "reason": "Execution budget exhausted."
+        },
+        {
+          "time": 2,
+          "event": "dispatch",
+          "taskId": "B",
+          "seq": 1,
+          "reason": "Selected by EDF at this scheduling instant."
+        },
+        {
+          "time": 5,
+          "event": "deadline_met",
+          "taskId": "A",
+          "seq": 1,
+          "reason": "Job already completed by its deadline."
+        },
+        {
+          "time": 5,
+          "event": "release",
+          "taskId": "A",
+          "seq": 2,
+          "reason": "Job enters the ready queue."
+        },
+        {
+          "time": 6,
+          "event": "finish",
+          "taskId": "B",
+          "seq": 1,
+          "reason": "Execution budget exhausted."
+        },
+        {
+          "time": 6,
+          "event": "dispatch",
+          "taskId": "A",
+          "seq": 2,
+          "reason": "Selected by EDF at this scheduling instant."
+        },
+        {
+          "time": 7,
+          "event": "deadline_met",
+          "taskId": "B",
+          "seq": 1,
+          "reason": "Job already completed by its deadline."
+        },
+        {
+          "time": 7,
+          "event": "release",
+          "taskId": "B",
+          "seq": 2,
+          "reason": "Job enters the ready queue."
+        },
+        {
+          "time": 8,
+          "event": "finish",
+          "taskId": "A",
+          "seq": 2,
+          "reason": "Execution budget exhausted."
+        },
+        {
+          "time": 8,
+          "event": "dispatch",
+          "taskId": "B",
+          "seq": 2,
+          "reason": "Selected by EDF at this scheduling instant."
+        }
+      ]
+    }
+  },
+  "budget_sweep": [
+    {
+      "budget_B": 2,
+      "policy": "RM",
+      "b1_finish": 4,
+      "late_jobs": [],
+      "miss_count": 0,
+      "busy": 24,
+      "end": 32,
+      "job_count": 12,
+      "preemptions": 1
+    },
+    {
+      "budget_B": 2,
+      "policy": "EDF",
+      "b1_finish": 4,
+      "late_jobs": [],
+      "miss_count": 0,
+      "busy": 24,
+      "end": 32,
+      "job_count": 12,
+      "preemptions": 1
+    },
+    {
+      "budget_B": 3,
+      "policy": "RM",
+      "b1_finish": 5,
+      "late_jobs": [],
+      "miss_count": 0,
+      "busy": 29,
+      "end": 33,
+      "job_count": 12,
+      "preemptions": 2
+    },
+    {
+      "budget_B": 3,
+      "policy": "EDF",
+      "b1_finish": 5,
+      "late_jobs": [],
+      "miss_count": 0,
+      "busy": 29,
+      "end": 33,
+      "job_count": 12,
+      "preemptions": 1
+    },
+    {
+      "budget_B": 4,
+      "policy": "RM",
+      "b1_finish": 8,
+      "late_jobs": [
+        {
+          "id": "B",
+          "seq": 1,
+          "deadline": 7,
+          "finish": 8
+        }
+      ],
+      "miss_count": 1,
+      "busy": 34,
+      "end": 34,
+      "job_count": 12,
+      "preemptions": 5
+    },
+    {
+      "budget_B": 4,
+      "policy": "EDF",
+      "b1_finish": 6,
+      "late_jobs": [],
+      "miss_count": 0,
+      "busy": 34,
+      "end": 34,
+      "job_count": 12,
+      "preemptions": 1
+    },
+    {
+      "budget_B": 5,
+      "policy": "RM",
+      "b1_finish": 9,
+      "late_jobs": [
+        {
+          "id": "B",
+          "seq": 1,
+          "deadline": 7,
+          "finish": 9
+        },
+        {
+          "id": "B",
+          "seq": 2,
+          "deadline": 14,
+          "finish": 18
+        },
+        {
+          "id": "B",
+          "seq": 3,
+          "deadline": 21,
+          "finish": 25
+        },
+        {
+          "id": "B",
+          "seq": 4,
+          "deadline": 28,
+          "finish": 34
+        },
+        {
+          "id": "B",
+          "seq": 5,
+          "deadline": 35,
+          "finish": 39
+        }
+      ],
+      "miss_count": 5,
+      "busy": 39,
+      "end": 39,
+      "job_count": 12,
+      "preemptions": 5
+    },
+    {
+      "budget_B": 5,
+      "policy": "EDF",
+      "b1_finish": 7,
+      "late_jobs": [
+        {
+          "id": "A",
+          "seq": 3,
+          "deadline": 15,
+          "finish": 16
+        },
+        {
+          "id": "A",
+          "seq": 6,
+          "deadline": 30,
+          "finish": 32
+        },
+        {
+          "id": "A",
+          "seq": 7,
+          "deadline": 35,
+          "finish": 39
+        },
+        {
+          "id": "B",
+          "seq": 3,
+          "deadline": 21,
+          "finish": 23
+        },
+        {
+          "id": "B",
+          "seq": 4,
+          "deadline": 28,
+          "finish": 30
+        },
+        {
+          "id": "B",
+          "seq": 5,
+          "deadline": 35,
+          "finish": 37
+        }
+      ],
+      "miss_count": 6,
+      "busy": 39,
+      "end": 39,
+      "job_count": 12,
+      "preemptions": 0
+    }
+  ]
+}

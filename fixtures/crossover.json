@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "name": "Deadline crossover",
+  "policy": "RM",
+  "unit": "ticks",
+  "horizon": 35,
+  "protocol": "plain",
+  "tasks": [
+    {
+      "id": "A",
+      "T": 5,
+      "C": 2,
+      "D": 5,
+      "offset": 0,
+      "priority": 1
+    },
+    {
+      "id": "B",
+      "T": 7,
+      "C": 4,
+      "D": 7,
+      "offset": 0,
+      "priority": 2
+    }
+  ]
+}

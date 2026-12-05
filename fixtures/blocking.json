@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "name": "Priority inversion",
+  "policy": "FP",
+  "unit": "ticks",
+  "horizon": 20,
+  "protocol": "plain",
+  "tasks": [
+    {
+      "id": "H",
+      "T": 40,
+      "C": 2,
+      "D": 6,
+      "offset": 2,
+      "priority": 1,
+      "lock": {
+        "at": 0,
+        "length": 1
+      }
+    },
+    {
+      "id": "M",
+      "T": 40,
+      "C": 5,
+      "D": 20,
+      "offset": 1,
+      "priority": 2
+    },
+    {
+      "id": "L",
+      "T": 40,
+      "C": 5,
+      "D": 25,
+      "offset": 0,
+      "priority": 3,
+      "lock": {
+        "at": 0,
+        "length": 4
+      }
+    }
+  ]
+}

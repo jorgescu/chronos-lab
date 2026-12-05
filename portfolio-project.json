@@ -1,0 +1,19 @@
+{
+  "title": "Chronos Lab",
+  "id": "chronos",
+  "status": "simulation",
+  "demo": "examples/deadline-crossover.mjs",
+  "version": "1.0.0",
+  "repo": null,
+  "evidence": [
+    "docs/case-studies/chronos-evidence/verification.json",
+    "docs/case-studies/chronos-evidence/chronos-traces.json",
+    "docs/benchmark.json",
+    "tests/oracle.py"
+  ],
+  "summary": "Change the scheduling policy and trace which job gets the CPU when a deadline is at risk.",
+  "quickstart": "docs/try.md",
+  "implementation": "packages/scheduler-core/src/simulate.ts",
+  "visual": "docs/case-studies/chronos-evidence/chronos.svg",
+  "caseStudy": "docs/case-studies/chrono-response-times.md"
+}

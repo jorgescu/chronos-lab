@@ -1,0 +1,121 @@
+.chronos-chart-frame {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  color: #173b40;
+}
+.chronos-chart-svg {
+  display: block;
+  max-width: 100%;
+  overflow: visible;
+  touch-action: pan-y;
+  cursor: crosshair;
+  outline-offset: 3px;
+}
+.chronos-chart-svg:focus-visible {
+  outline: 2px solid #14766c;
+  border-radius: 4px;
+}
+.chronos-chart-svg .chronos-axis {
+  font:
+    11px ui-monospace,
+    SFMono-Regular,
+    Consolas,
+    monospace;
+  fill: #52696d;
+}
+.chronos-chart-svg .chronos-lane-name {
+  font:
+    600 12px ui-monospace,
+    SFMono-Regular,
+    Consolas,
+    monospace;
+}
+.chronos-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1rem;
+  margin: 0.5rem 0 0;
+  font:
+    500 0.78rem/1.35 system-ui,
+    sans-serif;
+  color: #405b60;
+}
+.chronos-chart-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+}
+.chronos-chart-symbol {
+  box-sizing: border-box;
+  display: inline-block;
+  width: 12px;
+  height: 7px;
+  position: relative;
+}
+.chronos-mark-run {
+  border-radius: 1.5px;
+  background: #14766c;
+}
+.chronos-mark-ready {
+  height: 0;
+  border-bottom: 2px dotted #406b65;
+}
+.chronos-mark-block {
+  border: 1px solid #a36945;
+  background: repeating-linear-gradient(130deg, #f9e7d4 0 2px, #a36945 2px 3px);
+}
+.chronos-mark-release {
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 6px solid #3f5b5f;
+}
+.chronos-mark-deadline,
+.chronos-mark-miss {
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  border: 1.5px solid #6d8184;
+  background: white;
+}
+.chronos-mark-miss {
+  border-color: #a23235;
+  background: #a23235;
+}
+.chronos-chart-tip {
+  position: absolute;
+  z-index: 2;
+  bottom: 0.1rem;
+  pointer-events: none;
+  max-width: min(19rem, 94%);
+  padding: 0.4rem 0.55rem;
+  border-radius: 4px;
+  background: #183c41;
+  color: white;
+  font:
+    500 0.78rem/1.35 system-ui,
+    sans-serif;
+  box-shadow: 0 2px 8px #173a3e26;
+}
+.chronos-chart-tip[hidden] {
+  display: none;
+}
+.chronos-chart-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.chronos-chart-note,
+.chronos-chart-empty {
+  font:
+    0.83rem/1.45 system-ui,
+    sans-serif;
+  color: #52686d;
+}

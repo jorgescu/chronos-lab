@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "name": "Processor overload",
+  "policy": "RM",
+  "unit": "ticks",
+  "horizon": 24,
+  "protocol": "plain",
+  "tasks": [
+    {
+      "id": "A",
+      "T": 4,
+      "C": 3,
+      "D": 4,
+      "offset": 0,
+      "priority": 1
+    },
+    {
+      "id": "B",
+      "T": 6,
+      "C": 3,
+      "D": 6,
+      "offset": 0,
+      "priority": 2
+    }
+  ]
+}

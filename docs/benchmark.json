@@ -1,0 +1,14 @@
+{
+  "os": "linux",
+  "arch": "x64",
+  "node": "v24.22.3",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "taskCount": 12,
+  "jobs": 1200,
+  "events": 4800,
+  "runs": 7,
+  "median_ms": 9.99154999999999,
+  "max_ms": 19.540013000000016,
+  "trace_bytes": 721004,
+  "peak_process_rss_kib": 78492
+}

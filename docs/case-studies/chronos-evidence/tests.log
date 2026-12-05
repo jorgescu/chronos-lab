@@ -1,0 +1,61 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> chronos-lab@1.0.0 test
+> node --test tests/core.test.mjs && python3 tests/oracle.py
+
+✔ crossover has explicit independent RM and EDF finishes (3.843442ms)
+✔ response iteration includes explicit B and reports inconclusive matches correctly (2.974838ms)
+✔ implicit EDF test includes exact unity and refuses constrained/offset-jitter extensions (0.656952ms)
+✔ mutex donation and revocation move H across the deadline (1.11643ms)
+✔ a job can acquire partway through execution; final unlock precedes next acquisition (0.521731ms)
+✔ scenario link round trip covers unicode, lock and jitter; bounded untrusted inputs (2.315243ms)
+✔ all fixtures serialize deterministically and conserve service per job (12.159396ms)
+✔ no release in window, and a pending job drains beyond horizon (0.481733ms)
+✔ large response iteration preserves the exact first exceedance (0.403877ms)
+✔ seven independent golden traces pin each interval and miss count (1.732932ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 291.581604
+{
+  "model": "independent integer-tick exhaustive-ready-set selection",
+  "scope": "FP/RM/EDF with independent jobs, no locks; finite release windows followed by drain",
+  "seed": 49420,
+  "grid": 864,
+  "seeded": 270,
+  "explicit": 21,
+  "cases": 1155,
+  "policies": [
+    "FP",
+    "RM",
+    "EDF"
+  ],
+  "jobs": 8709,
+  "cpu_ticks": 16506,
+  "late_jobs": 3457,
+  "repeat_cases": 21,
+  "reordered_cases": 21,
+  "independent_response_windows": {
+    "course_pair_convention_T_then_C": [
+      1,
+      4,
+      8,
+      15
+    ],
+    "tight_RM_fails": [
+      2,
+      null
+    ],
+    "harmonic_full_utilization": [
+      2,
+      8
+    ]
+  },
+  "rta_rows_compared": 978,
+  "source_sha256": "ef95c8d4c4e434d5a9985702df2f7d1d1e4a0273cee62817045713806ff0b34d",
+  "elapsed_seconds": 7.939
+}

@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "name": "Four-task example",
+  "policy": "RM",
+  "unit": "ticks",
+  "horizon": 80,
+  "protocol": "plain",
+  "tasks": [
+    {
+      "id": "T1",
+      "T": 22,
+      "C": 6,
+      "D": 22,
+      "offset": 0,
+      "priority": 1
+    },
+    {
+      "id": "T2",
+      "T": 15,
+      "C": 3,
+      "D": 15,
+      "offset": 0,
+      "priority": 2
+    },
+    {
+      "id": "T3",
+      "T": 8,
+      "C": 1,
+      "D": 8,
+      "offset": 0,
+      "priority": 3
+    },
+    {
+      "id": "T4",
+      "T": 20,
+      "C": 4,
+      "D": 20,
+      "offset": 0,
+      "priority": 4
+    }
+  ]
+}

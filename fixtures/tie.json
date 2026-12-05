@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "name": "Simultaneous releases",
+  "policy": "EDF",
+  "unit": "ticks",
+  "horizon": 24,
+  "protocol": "plain",
+  "tasks": [
+    {
+      "id": "A",
+      "T": 8,
+      "C": 2,
+      "D": 8,
+      "offset": 0,
+      "priority": 1
+    },
+    {
+      "id": "B",
+      "T": 8,
+      "C": 2,
+      "D": 8,
+      "offset": 0,
+      "priority": 1
+    }
+  ]
+}

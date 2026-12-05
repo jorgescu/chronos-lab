@@ -1,0 +1,52 @@
+{
+  "pinned_sha": "5b313d99abfd44ea814d183ce1022f9b2d7c54a3",
+  "operating_system": "Debian GNU/Linux 13 (trixie)",
+  "kernel": "Linux 6.18.64 x86_64",
+  "cpu_reported": "AMD EPYC 9V74 80-Core Processor",
+  "node": "v24.22.3",
+  "python": "3.12.16",
+  "npm": "11.19.1",
+  "observation": "discrete CPU simulation; no hardware timing measurement",
+  "node_tests": 10,
+  "oracle": {
+    "cases": 1155,
+    "jobs": 8709,
+    "cpu_ticks": 16506,
+    "rta_rows_compared": 978
+  },
+  "article_commands": [
+    {
+      "command": "npm test",
+      "exit_code": 0,
+      "node_pass": 10,
+      "oracle_cases": 1155
+    },
+    {
+      "command": "node cli/run.mjs fixtures/crossover.json",
+      "exit_code": 0,
+      "B1_finish": 8,
+      "misses": 1
+    },
+    {
+      "command": "node -e 'const fs=require(\"node:fs\"); const s=JSON.parse(fs.readFileSync(\"fixtures/crossover.json\",\"utf8\")); s.policy=\"EDF\"; process.stdout.write(JSON.stringify(s))' | node cli/run.mjs",
+      "exit_code": 0,
+      "B1_finish": 6,
+      "misses": 0
+    }
+  ],
+  "code_excerpt_checked": "packages/scheduler-core/src/simulate.ts lines 66\u201371 matched verbatim and exercised by native test",
+  "entrypoint_evidence": "python3 reproduce.py checkout .",
+  "eight_policy_budget_pairs_checked": true,
+  "objects": [
+    "chronos-traces.json",
+    "chronos.svg"
+  ],
+  "digests": {
+    "chronos-traces.json": "9de6c9c5bac7ec930ee7a5999aa66342771b71182fef9facb081151d62a29bb1",
+    "chronos.svg": "f1cf356fb2039ae67e00488ef5454766afc781736722f3197e949a1d541bbc7a",
+    "reproduce.py": "f2d740adc575055be2957baf86a4b2aee138e957d58071a767e4392b3ba1709f",
+    "tests.log": "2aa19b61c123f4cb43a27643c59b459e0129a1b71c8e2f35b4037738c98ce6b9"
+  },
+  "anchored_ranges_checked": 11,
+  "paper": "Liu and Layland, 1973, DOI 10.1145/321738.321743"
+}

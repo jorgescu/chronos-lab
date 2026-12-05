@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.log
+__pycache__/
+*.pyc
+test-results/
+playwright-report/
+.openai/
+
+# Local verification outputs
+/.ci-output/
+/release-bundle/

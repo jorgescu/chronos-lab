@@ -1,0 +1,57 @@
+[
+  {
+    "path": "fixtures/crossover.json",
+    "start": 8,
+    "end": 25
+  },
+  {
+    "path": "packages/scheduler-core/src/simulate.ts",
+    "start": 22,
+    "end": 45
+  },
+  {
+    "path": "packages/scheduler-core/src/analysis.ts",
+    "start": 8,
+    "end": 28
+  },
+  {
+    "path": "packages/scheduler-core/src/analysis.ts",
+    "start": 30,
+    "end": 71
+  },
+  {
+    "path": "packages/scheduler-core/src/simulate.ts",
+    "start": 111,
+    "end": 135
+  },
+  {
+    "path": "packages/scheduler-core/src/simulate.ts",
+    "start": 12,
+    "end": 16
+  },
+  {
+    "path": "packages/scheduler-core/src/simulate.ts",
+    "start": 66,
+    "end": 87
+  },
+  {
+    "path": "tests/core.test.mjs",
+    "start": 15,
+    "end": 23
+  },
+  {
+    "path": "tests/core.test.mjs",
+    "start": 129,
+    "end": 152
+  },
+  {
+    "path": "tests/oracle.py",
+    "start": 49,
+    "end": 67
+  },
+  {
+    "path": "cli/run.mjs",
+    "start": 13,
+    "end": 30
+  }
+]

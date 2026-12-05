@@ -1,0 +1,45 @@
+<svg aria-labelledby="title desc" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 244" role="img">
+  <title id="title">One CPU, two schedules</title>
+  <desc id="desc">Read from tick zero to eight. At tick five RM preempts B1 for A2. EDF lets B1 finish at six, before the deadline of seven.</desc>
+  <rect x="0" y="0" width="640" height="244" rx="7" fill="#f2f1e7" />
+  <text font-family="system-ui,sans-serif" font-size="22" font-weight="650" text-anchor="start" x="22" y="32" fill="#25342b">First eight ticks</text>
+  <line x1="76" y1="73" x2="76" y2="184" stroke="#c8ccbf" />
+  <text font-family="system-ui,sans-serif" font-size="16" font-weight="400" text-anchor="middle" x="76" y="207" fill="#25342b">0</text>
+  <line x1="141" y1="73" x2="141" y2="184" stroke="#c8ccbf" />
+  <text font-family="system-ui,sans-serif" font-size="16" font-weight="400" text-anchor="middle" x="141" y="207" fill="#25342b">1</text>
+  <line x1="206" y1="73" x2="206" y2="184" stroke="#c8ccbf" />
+  <text font-family="system-ui,sans-serif" font-size="16" font-weight="400" text-anchor="middle" x="206" y="207" fill="#25342b">2</text>
+  <line x1="271" y1="73" x2="271" y2="184" stroke="#c8ccbf" />
+  <text font-family="system-ui,sans-serif" font-size="16" font-weight="400" text-anchor="middle" x="271" y="207" fill="#25342b">3</text>
+  <line x1="336" y1="73" x2="336" y2="184" stroke="#c8ccbf" />
+  <text font-family="system-ui,sans-serif" font-size="16" font-weight="400" text-anchor="middle" x="336" y="207" fill="#25342b">4</text>
+  <line x1="401" y1="73" x2="401" y2="184" stroke="#c8ccbf" />
+  <text font-family="system-ui,sans-serif" font-size="16" font-weight="400" text-anchor="middle" x="401" y="207" fill="#25342b">5</text>
+  <line x1="466" y1="73" x2="466" y2="184" stroke="#c8ccbf" />
+  <text font-family="system-ui,sans-serif" font-size="16" font-weight="400" text-anchor="middle" x="466" y="207" fill="#25342b">6</text>
+  <line x1="531" y1="73" x2="531" y2="184" stroke="#c8ccbf" />
+  <text font-family="system-ui,sans-serif" font-size="16" font-weight="400" text-anchor="middle" x="531" y="207" fill="#25342b">7</text>
+  <line x1="596" y1="73" x2="596" y2="184" stroke="#c8ccbf" />
+  <text font-family="system-ui,sans-serif" font-size="16" font-weight="400" text-anchor="middle" x="596" y="207" fill="#25342b">8</text>
+  <text font-family="system-ui,sans-serif" font-size="17" font-weight="650" text-anchor="start" x="22" y="105" fill="#25342b">RM</text>
+  <rect x="77" y="82" width="128" height="34" rx="2" fill="#426450" />
+  <text font-family="system-ui,sans-serif" font-size="16" font-weight="600" text-anchor="middle" x="141.0" y="105" fill="#ffffff">A1</text>
+  <rect x="207" y="82" width="193" height="34" rx="2" fill="#a74929" />
+  <text font-family="system-ui,sans-serif" font-size="16" font-weight="600" text-anchor="middle" x="303.5" y="105" fill="#ffffff">B1</text>
+  <rect x="402" y="82" width="128" height="34" rx="2" fill="#426450" />
+  <text font-family="system-ui,sans-serif" font-size="16" font-weight="600" text-anchor="middle" x="466.0" y="105" fill="#ffffff">A2</text>
+  <rect x="532" y="82" width="63" height="34" rx="2" fill="#a74929" />
+  <text font-family="system-ui,sans-serif" font-size="16" font-weight="600" text-anchor="middle" x="563.5" y="105" fill="#ffffff">B1</text>
+  <text font-family="system-ui,sans-serif" font-size="17" font-weight="650" text-anchor="start" x="22" y="168" fill="#25342b">EDF</text>
+  <rect x="77" y="145" width="128" height="34" rx="2" fill="#426450" />
+  <text font-family="system-ui,sans-serif" font-size="16" font-weight="600" text-anchor="middle" x="141.0" y="168" fill="#ffffff">A1</text>
+  <rect x="207" y="145" width="258" height="34" rx="2" fill="#a74929" />
+  <text font-family="system-ui,sans-serif" font-size="16" font-weight="600" text-anchor="middle" x="336.0" y="168" fill="#ffffff">B1</text>
+  <rect x="467" y="145" width="128" height="34" rx="2" fill="#426450" />
+  <text font-family="system-ui,sans-serif" font-size="16" font-weight="600" text-anchor="middle" x="531.0" y="168" fill="#ffffff">A2</text>
+  <line x1="401" y1="54" x2="401" y2="183" stroke="#172f27" stroke-dasharray="3 3" />
+  <line x1="531" y1="54" x2="531" y2="183" stroke="#963d22" stroke-dasharray="4 3" />
+  <text font-family="system-ui,sans-serif" font-size="15" font-weight="400" text-anchor="end" x="395" y="55" fill="#25342b">A2 released</text>
+  <text font-family="system-ui,sans-serif" font-size="15" font-weight="400" text-anchor="start" x="537" y="55" fill="#78361e">B1 due</text>
+  <text font-family="system-ui,sans-serif" font-size="15" font-weight="400" text-anchor="start" x="76" y="231" fill="#25342b">Logical CPU time (ticks)</text>
+</svg>

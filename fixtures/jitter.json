@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "name": "Release jitter",
+  "policy": "RM",
+  "unit": "ticks",
+  "horizon": 36,
+  "protocol": "plain",
+  "tasks": [
+    {
+      "id": "A",
+      "T": 6,
+      "C": 2,
+      "D": 6,
+      "offset": 0,
+      "priority": 1,
+      "jitter": [
+        0,
+        2,
+        1
+      ]
+    },
+    {
+      "id": "B",
+      "T": 9,
+      "C": 3,
+      "D": 9,
+      "offset": 0,
+      "priority": 2
+    }
+  ]
+}

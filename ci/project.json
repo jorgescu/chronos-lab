@@ -1,0 +1,7 @@
+{
+  "project": "chronos",
+  "pip_locks": [],
+  "artifacts": [
+    "dist"
+  ]
+}

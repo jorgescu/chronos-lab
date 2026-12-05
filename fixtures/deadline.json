@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "name": "Constrained deadline",
+  "policy": "FP",
+  "unit": "ticks",
+  "horizon": 24,
+  "protocol": "plain",
+  "tasks": [
+    {
+      "id": "A",
+      "T": 8,
+      "C": 2,
+      "D": 3,
+      "offset": 0,
+      "priority": 2
+    },
+    {
+      "id": "B",
+      "T": 12,
+      "C": 4,
+      "D": 6,
+      "offset": 0,
+      "priority": 1
+    }
+  ]
+}
