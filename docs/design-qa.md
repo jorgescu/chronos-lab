@@ -74,7 +74,9 @@ Baseline [5646a26](https://github.com/jorgescu/chronos-lab/commit/5646a261fcea7a
 | Accessibility | Reviewed screenshots at 320, 681 and 1280 px. No page overflow in the 320–1440 px test matrix with long imported names at 100% and 200% root text size. Axe-core 4.14.1 reported zero violations in nine sampled views for WCAG 2 A/AA and 2.1 AA tags. Some contrast checks, including SVG labels, were incomplete. The browser test checks 29 token pairs separately. |
 | Dependencies | npm audit reported zero findings. The repository OSV check found zero affected versions among 45. No runtime packages added. |
 
-The worker SHA-256 is `94ac303d75a3e3dc134ede79522cf83c175a46093f5c3aa712fcb45b0dfde968`. The standalone SHA-256 for this toolchain is `eb07c5ee25536ed5dfb16de6b86e169a4af4a138c9f97c20c5b3c1f57a42b0a3`.
+The worker SHA-256 is `94ac303d75a3e3dc134ede79522cf83c175a46093f5c3aa712fcb45b0dfde968`. The standalone SHA-256 for this toolchain is `6b398600b6d380d9540c68ee7f37119f22c3d6a438fbdda56797573c98b5da59`.
+
+The [first CI run](https://github.com/jorgescu/chronos-lab/actions/runs/47493411066) found 7 px of overflow at 320 px with enlarged text. DejaVu Sans reproduced the wider share button locally. Mobile sharing now allows wrapping and the test includes that font with a monospace fallback.
 
 During integration, the default toolbar intercepted workbench clicks. A top-right pill then overlapped Model notes. The closed, lower-right panel passed the original workbench tests. Its floating UI can still obscure content while inspecting. Drag or hide it, and check the actual viewport undocked. No physical device, screen reader, Firefox, WebKit, external agent automation, deployment or release approval was tested. These checks do not establish full accessibility conformance.
 

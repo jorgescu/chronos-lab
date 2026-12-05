@@ -58,6 +58,19 @@ test("compact editor, readable table and intact share state", async ({
       ).toBeLessThanOrEqual(width);
     }
   }
+  // Wider system fonts on Linux exposed a nowrap share button at 200%.
+  await page.setViewportSize({ width: 320, height: 844 });
+  await page.evaluate(() => {
+    document.documentElement.style.setProperty(
+      "--font-sans",
+      '"DejaVu Sans", monospace',
+    );
+  });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    320,
+  );
+  const share = await page.locator(".share").boundingBox();
+  expect(share.x + share.width).toBeLessThanOrEqual(320);
 });
 
 function luminance(hex) {

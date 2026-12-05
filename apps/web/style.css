@@ -640,6 +640,8 @@ body {
     display: block;
   }
   .mast .share {
+    max-width: 100%;
+    white-space: normal;
     margin-top: var(--space-group);
   }
   :where(#root) header {
@@ -772,8 +774,12 @@ body {
     padding-top: var(--space-field);
     justify-content: center;
   }
+  .brandmark {
+    margin-right: 0;
+  }
   :where(#root) nav {
     width: 100%;
+    flex-wrap: wrap;
   }
   :where(#root) nav button {
     flex: 1;
