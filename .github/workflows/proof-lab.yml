@@ -1,0 +1,29 @@
+name: Proof Lab
+on:
+  push:
+    paths: ['proof-lab/**', '.github/workflows/proof-lab.yml']
+  pull_request:
+    paths: ['proof-lab/**', '.github/workflows/proof-lab.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install Lean release
+        working-directory: proof-lab
+        run: |
+          v=$(cut -d: -f2 lean-toolchain)
+          bundle="lean-${v#v}-linux"
+          curl -fLsS --retry 3 "https://github.com/leanprover/lean4/releases/download/$v/$bundle.tar.zst" -o "$RUNNER_TEMP/lean.tar.zst"
+          sha256sum "$RUNNER_TEMP/lean.tar.zst"
+          tar -I zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/$bundle/bin" >> "$GITHUB_PATH"
+      - name: Check the prefix theorem
+        working-directory: proof-lab
+        run: lean formal/Model.lean
