@@ -21,17 +21,26 @@ jobs:
           v=$(cut -d: -f2 lean-toolchain)
           bundle="lean-${v#v}-linux"
           curl -fLsS --retry 3 "https://github.com/leanprover/lean4/releases/download/$v/$bundle.tar.zst" -o "$RUNNER_TEMP/lean.tar.zst"
-          sha256sum "$RUNNER_TEMP/lean.tar.zst"
+          echo "567725f83133b7449dbfc6eb87bbc31f1c4df8d035687d17f07e46ce78a27980  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c -
           tar -I zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/$bundle/bin" >> "$GITHUB_PATH"
-      - name: Check the prefix theorem
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - uses: actions/checkout@v6
+        with:
+          repository: jorgescu/chronos-lab
+          ref: 5646a261fcea7a3c62d281c645435e4be5947600
+          path: oracle
+          persist-credentials: false
+      - name: Check original scheduler
+        working-directory: oracle
+        run: npm test
+      - name: Verify, compile, compare and measure
         working-directory: proof-lab
-        run: lean formal/Model.lean
-      - name: Exercise native model
-        working-directory: proof-lab/formal
-        run: |
-          lean -o Model.olean -c Model.c Model.lean
-          LEAN_PATH=. lean -c Driver.c Driver.lean
-          leanc -O3 Model.c Driver.c -o native
-          echo 0,2,1,1,0,2 | ./native
-          ./native bench
+        run: python3 engine/run.py ../oracle
+      - uses: actions/upload-artifact@v4
+        with:
+          name: proof-lab
+          path: proof-lab/dist/
+          if-no-files-found: error

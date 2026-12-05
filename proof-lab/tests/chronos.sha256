@@ -1,0 +1,4 @@
+497bf96a7e298d83fc5598c24c013ed23d7f06a370728225330bbd8a3993d336  fixtures/crossover.json
+de3933bed99abccc29e0de8dbaefcc1b3233a022d43c93c8d654c863c93b53aa  packages/scheduler-core/src/simulate.ts
+687b32e695d9361363d0c64a1d9800b0b2f00f391f488d4e98484115d7bd7c2f  packages/scheduler-core/src/validate.ts
+c2b0f2ebe952fdf10dd1d9c107eaa9ca1ad7716f2210f93738fb60538a8ab99e  packages/scheduler-core/src/types.ts

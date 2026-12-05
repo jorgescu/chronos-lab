@@ -1,0 +1,8 @@
+{
+  "prefix_equivalence": "∀ (t h : Nat) (js : List Job), events t h js = ticks t h js",
+  "dispatch_trace": "∀ (t : Nat) (js : List Job), (fun h => owner (t+h) 0 (events t h js)) = (fun h => owner (t+h) 0 (ticks t h js))",
+  "budget_balance": "∀ (t h : Nat) (js : List Job), demand (events t h js) + usage t h js = demand js",
+  "deadline_agreement": "∀ (d i : Nat) (js : List Job), missed i (events 0 d js) = missed i (ticks 0 d js)",
+  "skip_release_fails": "advance 0 2 [(1,1),(0,2)] ≠ ticks 0 2 [(1,1),(0,2)]",
+  "replay_order": "∀ (xs : List Nat), collect xs [] = unwind xs"
+}
