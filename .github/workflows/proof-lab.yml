@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - name: Install Lean release
@@ -27,3 +27,11 @@ jobs:
       - name: Check the prefix theorem
         working-directory: proof-lab
         run: lean formal/Model.lean
+      - name: Exercise native model
+        working-directory: proof-lab/formal
+        run: |
+          lean -o Model.olean -c Model.c Model.lean
+          LEAN_PATH=. lean -c Driver.c Driver.lean
+          leanc -O3 Model.c Driver.c -o native
+          echo 0,2,1,1,0,2 | ./native
+          ./native bench

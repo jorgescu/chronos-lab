@@ -104,6 +104,18 @@ theorem prefix_equivalence (t h : Nat) (js : List Job) :
     events t h js = ticks t h js :=
   fuel_exact h t h js (Nat.le_refl h)
 
+def owner (t i : Nat) : List Job → Option Nat
+  | [] => none
+  | j :: js =>
+    if t < j.1 then owner t (i+1) js
+    else if j.2 = 0 then owner t (i+1) js else some i
+
+theorem dispatch_trace (t : Nat) (js : List Job) :
+    (fun h => owner (t+h) 0 (events t h js)) =
+    (fun h => owner (t+h) 0 (ticks t h js)) := by
+  funext h
+  rw [prefix_equivalence]
+
 def missed (i : Nat) (js : List Job) : Bool :=
   match js[i]? with
   | some j => decide (0 < j.2)
