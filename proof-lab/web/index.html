@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080808">
+<meta name="author" content="Jorge">
+<title>Proof Lab · Inspectable Systems</title>
+<meta name="description" content="Compare CPU schedules, inspect Lean proofs and find the first divergent tick. A formal methods workbench by Jorge.">
+<style>@@CSS@@</style>
+</head>
+<body>
+<a href="#panel" class="skip">Skip to experiment</a>
+<div class="wrap">
+<header><a href="https://jorgescu.github.io/" class="brand"><svg width="36" height="28" viewBox="0 0 36 28" aria-hidden="true"><path fill="none" stroke="currentColor" d="m4 8 14-6 14 6-14 6zM4 14l14 6 14-6M4 20l14 6 14-6"/><path stroke="#ff699f" stroke-width="2" d="M18 8v18"/></svg>Inspectable Systems</a>
+<a id="revision"></a></header>
+<main>
+<div class="hero"><div><div class="eyebrow">Formal methods &nbsp;/&nbsp; 33</div><h1>Proof <em>Lab</em><b>.</b></h1></div>
+<div class="statement">Observation reveals behavior.<br><strong>Verification establishes guarantees.</strong></div>
+<label>Experiment<select id="case"><option value="cpu">01 &nbsp; Chronos · Scheduler</option><option value="list">02 &nbsp; Reverse replay</option></select></label></div>
+<nav id="nav" aria-label="Experiment views"></nav>
+<section id="panel" tabindex="-1" aria-label="Active experiment"></section>
+<section id="confidence" aria-label="Evidence dimensions"></section>
+<details id="provenance"><summary>Evidence, provenance &amp; reproduction</summary><div id="origin"></div></details>
+</main>
+<footer>From Observable Computation to Verifiable Computation. <span>Jorge &nbsp;/&nbsp; <a href="https://jorgescu.github.io/labs/">All labs ↗</a></span></footer>
+</div>
+<noscript>This workbench needs JavaScript. See the accompanying evidence.json for the recorded run.</noscript>
+<script id="artifact" type="application/json">@@DATA@@</script>
+<script type="module">@@CODE@@</script>
+</body>
+</html>

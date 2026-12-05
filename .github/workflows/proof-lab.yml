@@ -39,6 +39,15 @@ jobs:
       - name: Verify, compile, compare and measure
         working-directory: proof-lab
         run: python3 engine/run.py ../oracle
+      - name: Reject corrupt evidence and exercise both cases on Chromium
+        working-directory: proof-lab
+        run: |
+          python3 engine/negative.py
+          python3 -m venv "$RUNNER_TEMP/pw"
+          source "$RUNNER_TEMP/pw/bin/activate"
+          pip install playwright==1.56.0
+          SHOT=1 CHROME=$(which google-chrome) python web/smoke.py
+          cp build/replay-1280.png build/replay-390.png dist/
       - uses: actions/upload-artifact@v4
         with:
           name: proof-lab

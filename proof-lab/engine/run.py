@@ -177,8 +177,6 @@ def build(e):
     DIST.mkdir(exist_ok=True)
     (DIST/'evidence.json').write_text(compact(e)+'\n')
     print('Evidence SHA-256',e['sha256'])
-    if not Path('web/index.html').exists():
-        return
     data=compact(dict(graph=declarations(),e=e)).replace('<','\\u003c')
     html=Path('web/index.html').read_text()
     for marker,value in [('CSS',Path('web/style.css').read_text()),
