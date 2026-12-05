@@ -80,6 +80,7 @@ function trace(broken){
  <div class="controls" id="controls"></div>
  <div class="splitline note"><strong id="state"></strong>${broken?tag('REJECTED','warn'):'<button id="zoom" class="link">'+(zoom?'Show entire trace':'Inspect interval')+'</button>'}</div>
  <p class="small" id="detail"></p>
+ <p class="small" id="outcome"></p>
  </div>
  <div class="splitline"><p class="small">${saved?'Live JS · recorded Chronos baseline':'Edited workload · live JS only'} &nbsp; / &nbsp; ${a.end} ticks → ${target.slices.length} ${broken?'mutant':'adaptive'} steps</p>
  ${link(broken?'skip_release_fails ↗':'dispatch_trace ↗',broken?'skip_release_fails':'dispatch_trace')}</div>
@@ -92,6 +93,13 @@ function trace(broken){
  <p>Aligned observations</p>${table(['Time','Tick','Other',saved?'Chronos events':'Scope'],
  Array.from({length:end+1},(_,t)=>[t,name(a.cpu[t]),name(target.cpu[t]),saved?events(t):'JS only']))}
  </details>`;
+ const watched=js.findIndex(j=>j.key===(broken?'A#1':'B#1'));
+ const j=js[watched];
+ function result(trace){
+   const done=trace.cpu.lastIndexOf(watched)+1;
+   return tag('finish '+done+' · '+(done>j.d?'late':'on time'),done>j.d?'warn':'good');
+ }
+ $('outcome').innerHTML=j.key+' due at '+j.d+' &nbsp; / &nbsp; '+result(a)+(broken?' → '+result(target):'');
  function events(t){return sample.events.filter(x=>x[0]===t).map(x=>x[1].replaceAll('_',' ')+' '+x[2]).join(' · ');}
  if(!broken){
   $('zoom').onclick=()=>{zoom=!zoom;render()};
@@ -190,13 +198,14 @@ function semantic(){
 function graphView(){
  const node=graph[proof],listNames=['unwind','collect','suffix_law','replay_order'];
  const names=Object.keys(graph).filter(k=>listNames.includes(k)===!cpu);
- const uses=names.filter(k=>graph[k].refs.includes(proof));
+ const edges=f.dependencies;
+ const uses=names.filter(k=>edges[k].includes(proof));
  const theorem=node.kind==='theorem',ax=f.axioms[proof];
  const buttons=ks=>ks.map(k=>link(k,k,'tagbutton')).join('');
  panel.innerHTML=title('Follow the proof',`<label>Declaration ${select('declaration',names.map(x=>[x,x]),proof)}</label>`)+
  `<div class="grid graph">
- <aside><div class="eyebrow">Local references ↓</div><strong class="mono">${proof}</strong>
- <div class="branch">${buttons(node.refs)||'No outgoing edges'}</div></aside>
+ <aside><div class="eyebrow">Lean dependencies ↓</div><strong class="mono">${proof}</strong>
+ <div class="branch">${buttons(edges[proof])||'No outgoing edges'}</div></aside>
  <div class="surface"><div class="splitline">${tag(theorem?'✓  Machine-checked theorem':'Executable declaration')}
  <span class="tag muted">Model.lean · L${node.line}</span></div>
  ${code(proof)}
@@ -204,7 +213,7 @@ function graphView(){
  ${theorem?'<p class="small">No open goals. The declaration shows the hypotheses, target and proof. Tactic states are not recorded.</p>':''}
  </div></div></div>
  <div class="row"><span class="muted">Referenced by</span>${buttons(uses)||'No local callers'}</div>
- <p class="small">Edges show named references in the source. Lean reports the axiom set separately. Generated terms and standard library dependencies are not expanded.</p>`;
+ <p class="small">Edges come from Lean types and proof terms. Local generated names collapse to their parent. The standard library is outside this graph. The axiom report is transitive.</p>`;
  $('declaration').onchange=ev=>{proof=ev.target.value;render()};
 }
 const families=['Long slices','Dense releases','List reversal'];

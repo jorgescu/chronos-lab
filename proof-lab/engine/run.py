@@ -54,6 +54,9 @@ def declarations():
         deps = [x for x in graph if re.search(r'\b'+x+r'\b', code)]
         graph[m[2]] = dict(kind=m[1], code=code, refs=deps, line=source[:m.start()].count('\n')+1)
     require(CONTRACTS.keys() <= graph.keys(), 'missing contract')
+    frozen=json.loads(Path('engine/reference.json').read_text())
+    for k,v in frozen.items():
+        require(digest(graph[k]['code'].encode())==v,'reference changed: '+k)
     return graph
 
 
@@ -67,6 +70,34 @@ def parse_axioms(raw, graph):
         require(set(used)<=ALLOWED, 'disallowed axiom in '+name)
         deps[name] = used
     return deps
+
+
+def links(raw,graph):
+    # Normalize compiler-generated equations to their parent. Follow intermediate
+    # constants for the current declaration only. External library terms stop here.
+    rows={}
+    for row in raw.splitlines():
+        name,*refs=row.split()
+        rows[name]=refs
+    result={}
+    for k in graph:
+        root='ProofLab.'+k
+        require(root in rows,'missing Lean term '+k)
+        todo,seen,used=[root],set(),set()
+        while todo:
+            x=todo.pop()
+            if x in seen:
+                continue
+            seen.add(x)
+            short=x.split('.')[1]
+            if short in graph and short!=k:
+                used.add(short)
+            else:
+                todo.extend(rows.get(x,[]))
+        result[k]=sorted(used)
+    require('fuel_exact' in result['prefix_equivalence'] and
+            'block_exact' in result['fuel_exact'],'missing proof term edges')
+    return result
 
 
 def check_lean():
@@ -87,9 +118,10 @@ def check_lean():
     audit = lean('Audit.lean',cwd=BUILD)
     print(tool, audit)
     axioms = parse_axioms(audit,graph)
+    deps=links(lean('Inspect.lean',cwd='engine'),graph)
     lean('-c','../build/Driver.c','Driver.lean')
     command('leanc','-O3','Model.c','Driver.c','-o','native',cwd=BUILD)
-    return dict(status='machine_checked',version=tool,axioms=axioms,raw=audit,
+    return dict(status='machine_checked',version=tool,dependencies=deps,axioms=axioms,raw=audit,
                 contracts=CONTRACTS,modelOlean=digest((BUILD/'Model.olean').read_bytes()))
 
 
@@ -166,6 +198,9 @@ def validate(e):
     f,t,b=e['formal'],e['testing'],e['benchmark']
     require(f['status']=='machine_checked' and f['contracts']==CONTRACTS and
             'version '+VERSION+',' in f['version'] and f['axioms']==parse_axioms(f['raw'],declarations()),'formal evidence')
+    deps=f['dependencies']
+    require(set(deps)==set(declarations()) and
+            all(set(v)<=set(deps)-{k} for k,v in deps.items()),'invalid edges')
     require(t['status']=='differential_pass' and t['cases']==1095 and t['prefixes']==6745
             and t['lists']==128 and t['mutantFailures']>0 and e['correspondence']=='sampled_projection','testing evidence')
     require(b['status']=='measured' and b['summary']==timings(b['raw'])
