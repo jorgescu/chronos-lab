@@ -19,3 +19,7 @@ The adapter expands the input independently and sorts jobs by this tuple. It que
 In the crossover fixture B#1 has one tick left at time 5. RM selects A#2 and B#1 finishes at 8. EDF keeps B#1 and it finishes at 6. Its deadline is 7. Select either policy to see the production events alongside the two JS lanes. Changing B's budget removes the recorded comparison.
 
 Chronos already jumps by external alarms and service boundaries. Proof Lab can also skip irrelevant alarms for a service query. A drop-in replacement would lose logged events and mutex semantics. Neither the UI nor the kernel is replaced.
+
+## Paper Lab bridge
+
+The [pinned study plan](https://github.com/jorgescu/paper-lab/blob/fb1e465e56c8e8b3e39a1626d374a2b42c5bf781/studies/plan.md) gives Liu and Layland's synchronous tasks with periods 2 and 5, budgets 1 and k, and implicit deadlines. We independently encode the parameters and include nine comparisons, one for each k in 1..3 and each policy. FP puts B first. The release horizon is one hyperperiod (10 ticks), followed by drain. Select the Paper experiment to compare outcomes with the source study. This is a shared workload, without an import of Paper Lab's engine or a proof of the general utilization bound.

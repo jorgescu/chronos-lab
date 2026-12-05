@@ -54,6 +54,11 @@ with sync_playwright() as pw:
         has('lists','∅')
         for i in (1,2,4,5):
             nav(i)
+        q('#case').select_option('paper')
+        q('[data-policy=FP]').click()
+        has('outcome','late')
+        q('[data-policy=RM]').click()
+        has('outcome','0 missed')
         q('#case').select_option('cpu')
         assert not errors, errors
         print("Browser checks passed",w)

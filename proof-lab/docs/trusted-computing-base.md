@@ -1,0 +1,7 @@
+# What must be trusted?
+
+**Logic.** Lean 4.18.0 checks terms against definitions and propositions. Trust the kernel and its primitives, the correctness of loading the environment, and the intended reading of those statements. Tactic scripts construct terms checked by the kernel. The approved ceiling is propositional extensionality (propext), the quotient principle (Quot.sound) and Classical.choice. The actual subset, possibly empty, is printed per declaration. No custom or native-evaluation axioms are accepted.
+
+**Execution.** The compiled comparison adds trust in Lean code generation, runtime, C toolchain, OS, hardware, integer and clock implementations, the driver, TypeScript execution in Node, Python controller and test oracles. The theorem is about mathematical natural numbers. It never establishes that machine code implements them. Browser arrays and numbers have explicit small input bounds.
+
+**Publication.** Trust the reviewed source, GitHub Actions runner, dependency releases, packaging, site and browser. The Linux Lean archive is pinned by digest. Hashes detect drift relative to a trusted record, not a malicious publisher who can change the digest too. No cryptographic attestation or independent kernel replay is claimed. Lean files, imports, metaprograms and build scripts can execute code. Review changes to the model, contracts, reference digests and controller independently. Do not run untrusted proposals with repository write permissions.

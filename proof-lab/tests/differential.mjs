@@ -70,6 +70,15 @@ for(let i=0;i<120;i++){
   });
   compare({...base,tasks,horizon:3+rand(15),policy:policies[i%3]});
 }
+// Paper Lab's Liu & Layland task family. Reverse priority is FP, B first.
+for(const policy of policies)for(let k=1;k<=3;k++){
+  const tasks=[{id:'A',T:2,D:2,C:1,offset:0,priority:1},
+               {id:'B',T:5,D:5,C:k,offset:0,priority:0}];
+  const s={...base,name:'Liu & Layland',tasks,policy,horizon:10};
+  const late=simulate(s).misses>0;
+  assert.equal(late,policy==='FP'?k>=2:k===3);
+  compare(s,'LL'+policy+k);
+}
 assert.ok(witness);
 assert.deepEqual(expand(witness.scenario).map(j=>[j.r,j.C]),[[1,1],[0,2]]);
 const prefixes=requests.length;

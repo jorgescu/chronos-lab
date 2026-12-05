@@ -61,18 +61,19 @@ function scrub(total,draw){
 const color=j=>j?.id==='A'?'#e04b85':j?'#939ed0':'#47474e';
 const txt=(x,y,v,opt='')=>`<text x="${x}" y="${y}" ${opt}>${esc(v)}</text>`;
 function trace(broken){
- const sample=broken?test.witness:test.saved[policy];
+ const paper=$('case').value==='paper';
+ const sample=broken?test.witness:test.saved[paper?'LL'+policy+budget:policy];
  const s=structuredClone(sample.scenario);
  if(!broken)s.tasks[1].C=budget;
  const js=expand(s),a=replay(js,'ticks'),target=replay(js,broken?'mutant':'events');
- const saved=broken||budget===4;
+ const saved=paper||broken||budget===4;
  if(saved && (divergence(a.cpu,sample.cpu)!==null || (broken&&divergence(target.cpu,sample.bad)!==null)))
    throw Error('Recorded trace differs from replay');
  const end=Math.max(a.end,target.end),diff=divergence(a.cpu,target.cpu);
  const name=i=>i===undefined?'End':js[i]?.key??'Idle';
  const picker=`<div class="row"><div class="switch" aria-label="Scheduling policy">${['RM','EDF','FP'].map(k=>`<button data-policy="${k}" aria-pressed="${policy===k}">${k}</button>`).join('')}</div>
- <label style="flex-direction:row;align-items:center">B budget ${select('budget',Array.from({length:8},(_,i)=>[i+1,i+1]),budget)}</label></div>`;
- panel.innerHTML= title(broken?'What if we ignore an arrival?':'One CPU, two clocks',broken?link('Inspect the refutation ↗','skip_release_fails'):picker)+
+ <label style="flex-direction:row;align-items:center">B budget ${select('budget',Array.from({length:paper?3:8},(_,i)=>[i+1,i+1]),budget)}</label></div>`;
+ panel.innerHTML= title(broken?'What if we ignore an arrival?':paper?'Which job misses first?':'One CPU, two clocks',broken?link('Inspect the refutation ↗','skip_release_fails'):picker)+
  `<div class="surface">
  <div class="splitline"><div class="row legend"><span class="pink">Task A</span><span class="blue">Task B</span></div>
  ${diff===null?tag('=  Ownership matches'):tag('≠  First split at t = '+diff,'warn')}</div>
@@ -85,6 +86,7 @@ function trace(broken){
  <div class="splitline"><p class="small">${saved?'Live JS · recorded Chronos baseline':'Edited workload · live JS only'} &nbsp; / &nbsp; ${a.end} ticks → ${target.slices.length} ${broken?'mutant':'adaptive'} steps</p>
  ${link(broken?'skip_release_fails ↗':'dispatch_trace ↗',broken?'skip_release_fails':'dispatch_trace')}</div>
  ${broken?'<p>B needs two ticks. At tick 1, A arrives with a shorter period. The mutant continues B. A now finishes at 3, past its deadline of 2. Total service is unchanged, so a totals-only test would miss this error.</p>':''}
+ ${paper&&!broken?'<p>Periods 2 and 5. FP gives B priority over A. Compare the finite run with the <a href="https://jorgescu.github.io/instruments/paper-lab/">Liu &amp; Layland study in Paper Lab ↗</a>.</p>':''}
  <details><summary>Workload, deadlines &amp; complete trace</summary>
  <p>${s.policy} · Admit before ${s.horizon}, then drain. Columns use integer ticks. Execution at t consumes [t, t+1). A finish at the deadline is on time.</p>
  ${table(['Task','Period','Budget','Deadline Δ','Offset','FP rank'],s.tasks.map(j=>[j.id,j.T,j.C,j.D,j.offset,j.priority]))}
@@ -93,13 +95,14 @@ function trace(broken){
  <p>Aligned observations</p>${table(['Time','Tick','Other',saved?'Chronos events':'Scope'],
  Array.from({length:end+1},(_,t)=>[t,name(a.cpu[t]),name(target.cpu[t]),saved?events(t):'JS only']))}
  </details>`;
- const watched=js.findIndex(j=>j.key===(broken?'A#1':'B#1'));
+ const lateJobs=js.filter((j,i)=>a.cpu.lastIndexOf(i)+1>j.d).sort((x,y)=>x.d-y.d);
+ const watched=js.findIndex(j=>j.key===(broken?'A#1':paper&&lateJobs.length?lateJobs[0].key:'B#1'));
  const j=js[watched];
  function result(trace){
    const done=trace.cpu.lastIndexOf(watched)+1;
    return tag('finish '+done+' · '+(done>j.d?'late':'on time'),done>j.d?'warn':'good');
  }
- $('outcome').innerHTML=j.key+' due at '+j.d+' &nbsp; / &nbsp; '+result(a)+(broken?' → '+result(target):'');
+ $('outcome').innerHTML=(paper&&!broken?lateJobs.length+' missed · ':'')+j.key+' due at '+j.d+' &nbsp; / &nbsp; '+result(a)+(broken?' → '+result(target):'');
  function events(t){return sample.events.filter(x=>x[0]===t).map(x=>x[1].replaceAll('_',' ')+' '+x[2]).join(' · ');}
  if(!broken){
   $('zoom').onclick=()=>{zoom=!zoom;render()};
@@ -291,12 +294,12 @@ function atlas(){
  <p>Further reading &nbsp; <a href="https://lean-lang.org/theorem_proving_in_lean4/induction_and_recursion.html">Induction and recursion</a> · <a href="https://arxiv.org/abs/2610.30188">Equivalence as an optimization constraint</a></p>`;
 }
 function changeCase(isCpu){
- cpu=isCpu;$('case').value=cpu?'cpu':'list';
+ cpu=isCpu;budget=4;$('case').value=cpu?'cpu':'list';
  family=cpu?0:2;proof=mainProof();concept=cpu?0:4;
 }
 function show(v){
  view=v;
- if(view===3&&!cpu)changeCase(true);
+ if(view===3&&(!cpu||$('case').value==='paper'))changeCase(true);
  at=view===3?test.witness.t:cpu?5:Math.min(3,values.length);
  render();
 }
@@ -316,7 +319,7 @@ function render(){
  if(focus&&$(focus))$(focus).focus({preventScroll:true});
 }
 $('nav').innerHTML=views.map((x,i)=>`<button data-view="${i}">${x}</button>`).join('');
-$('case').onchange=ev=>{changeCase(ev.target.value==='cpu');show(0)};
+$('case').onchange=ev=>{const which=ev.target.value;changeCase(which!=='list');if(which==='paper'){$('case').value=which;budget=2}show(0)};
 document.addEventListener('click',ev=>{
  const button=ev.target.closest('button');if(!button)return;
  const d=button.dataset;

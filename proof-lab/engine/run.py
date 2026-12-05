@@ -201,7 +201,7 @@ def validate(e):
     deps=f['dependencies']
     require(set(deps)==set(declarations()) and
             all(set(v)<=set(deps)-{k} for k,v in deps.items()),'invalid edges')
-    require(t['status']=='differential_pass' and t['cases']==1095 and t['prefixes']==6745
+    require(t['status']=='differential_pass' and t['cases']==1104 and t['prefixes']==6841
             and t['lists']==128 and t['mutantFailures']>0 and e['correspondence']=='sampled_projection','testing evidence')
     require(b['status']=='measured' and b['summary']==timings(b['raw'])
             and e['history']==ledger(t,b['summary']),'timing ledger')

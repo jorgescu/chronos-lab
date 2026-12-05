@@ -29,7 +29,7 @@ The [public distribution](https://github.com/jorgescu/jorgescu.github.io) extrac
 | [Agent Trace Lab](https://github.com/jorgescu/agent-trace-lab) | Permission before effect | Separate tool transitions and ledger persistence. |
 | [Drum Interlock Lab](https://github.com/jorgescu/drum-interlock-lab) / Zephyr | Interlock invariant | Separate the C transition function from physical timing. |
 | [Evaluation Lab](https://github.com/jorgescu/evaluation-lab) | Chronological split and exclusion | Dataset semantics and model quality are separate claims. |
-| [Field](https://github.com/jorgescu/field-lab) and [Paper Lab](https://github.com/jorgescu/paper-lab) | Mesh indexing and experiment provenance | Public READMEs observed during development. Exact Nat reasoning does not bound floating-point errors. |
+| [Field](https://github.com/jorgescu/field-lab) and [Paper Lab](https://github.com/jorgescu/paper-lab) | Mesh indexing and experiment provenance | Replayed the Paper Lab scheduling study. Exact Nat reasoning does not bound floating-point errors. |
 | [Geometry Lab](https://github.com/jorgescu/geometry-lab), Forma and Runout | Exact interval clearance | Public geometry workbench identified. No geometry kernel imported or certified. |
 | Loptr, FreeRTOS, MINIX | Concept navigation, release arithmetic, state transitions | No dedicated checkout identified among accessible repositories for those names. Atlas learning pattern only. Device and OS claims excluded. |
 
