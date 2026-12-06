@@ -1,0 +1,6 @@
+/* Leave the workbench tabs accessible when the inspector is closed.
+   Scootch's inline styles still take precedence when the pill is dragged. */
+.sc-toggle[data-scootch] {
+  top: auto;
+  bottom: var(--space-field);
+}

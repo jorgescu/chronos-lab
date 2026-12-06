@@ -27,6 +27,10 @@ The [validator](packages/scheduler-core/src/validate.ts) bounds task and job cou
 
 Supported policies are fixed priority, RM and EDF. Completion at the deadline counts as on time, and ties have a stable ordering. The model covers one preemptive CPU and one non-nested mutex. It charges zero dispatch overhead. Timings are logical ticks or modelled microseconds. A physical board, interrupts and measured task budgets require separate evidence. [Model and limits](docs/model.md) · [Proof assumptions](docs/proofs.md) · [Worked examples](docs/case-study.md)
 
+## Local design review
+
+Run `npm ci` and `npm run dev` from this checkout. Open the printed address and click Scootch to inspect or annotate the workbench. [Design QA](docs/design-qa.md) covers local notes, the `sc` agent instruction, production isolation and browser checks.
+
 ## Tests and performance
 
 With Node 24 and Python 3, run the core suite and its independent, tick-by-tick Python oracle from the checkout root.

@@ -1,12 +1,12 @@
 /** Interactive, bounded SVG view of a completed single-CPU simulation. */
 const NS = "http://www.w3.org/2000/svg";
 const PALETTE = [
-  "#14766c",
-  "#aa542c",
-  "#7861a1",
-  "#326f96",
-  "#8e496e",
-  "#687a39",
+  "var(--color-lane-1)",
+  "var(--color-lane-2)",
+  "var(--color-lane-3)",
+  "var(--color-lane-4)",
+  "var(--color-lane-5)",
+  "var(--color-lane-6)",
 ];
 const views = new WeakMap();
 const indexed = new WeakMap();
@@ -181,10 +181,10 @@ function render(container, config, view) {
     patternUnits: "userSpaceOnUse",
   });
   pattern.append(
-    svg("rect", { width: 5, height: 5, fill: "#f7e3cf" }),
+    svg("rect", { width: 5, height: 5, fill: "var(--color-blocked-fill)" }),
     svg("path", {
       d: "M-1 1L1 -1M0 5L5 0M4 6L6 4",
-      stroke: "#9a542d",
+      stroke: "var(--color-blocked)",
       "stroke-width": 1.2,
     }),
   );
@@ -211,7 +211,7 @@ function render(container, config, view) {
         y1: 25,
         x2: px,
         y2: height - 4,
-        stroke: "#d7e1df",
+        stroke: "var(--color-line)",
         "stroke-dasharray": "2 4",
       }),
     );
@@ -246,7 +246,7 @@ function render(container, config, view) {
       width: plot,
       height: 13,
       rx: 3,
-      fill: "#e5edeb",
+      fill: "var(--color-idle)",
       "data-info": "Idle CPU where no task color is visible.",
     }),
   );
@@ -259,12 +259,12 @@ function render(container, config, view) {
         width: plot,
         height: 20,
         rx: 3,
-        fill: "#f0f4f3",
+        fill: "var(--color-inset)",
       }),
     );
   }
   board.append(bg, grid, pending, blocked, runs, marks);
-  label("CPU", 42, "#294c51");
+  label("CPU", 42, "var(--color-ink)");
   for (const task of rows) label(task.id, ys.get(task.id), colors.get(task.id));
   const jobs = result.jobs.filter(
     (j) =>
@@ -302,7 +302,11 @@ function render(container, config, view) {
     if (t < first || t > last || !ys.has(job.id)) return;
     const px = Math.min(width - right - 3, Math.max(left + 3, x(t))),
       y = ys.get(job.id);
-    const color = miss ? "#a23235" : release ? "#3f5b5f" : "#6d8184";
+    const color = miss
+      ? "var(--color-miss)"
+      : release
+        ? "var(--color-release)"
+        : "var(--color-deadline)";
     const word = release ? "released" : miss ? "missed deadline" : "deadline";
     const d = release
       ? "M" + (px - 3) + " " + (y - 14) + "h6l-3 4z"
@@ -310,7 +314,7 @@ function render(container, config, view) {
     marks.append(
       svg("path", {
         d,
-        fill: release || miss ? color : "#fff",
+        fill: release || miss ? color : "var(--color-panel)",
         stroke: color,
         "stroke-width": 1.2,
         "data-info": job.id + " #" + job.seq + " · " + word + " at " + date(t),
@@ -460,7 +464,10 @@ function render(container, config, view) {
               cx: x((start + end) / 2),
               cy: y + 12,
               r: 2.5,
-              fill: tr.deadline[i] === 2 ? "#a23235" : "#6d8184",
+              fill:
+                tr.deadline[i] === 2
+                  ? "var(--color-miss)"
+                  : "var(--color-deadline)",
               "data-info": info,
             }),
           );
@@ -470,7 +477,7 @@ function render(container, config, view) {
               cx: x((start + end) / 2),
               cy: y - 13,
               r: 1.6,
-              fill: "#3f5b5f",
+              fill: "var(--color-release)",
               "data-info": info,
             }),
           );
@@ -504,10 +511,13 @@ function render(container, config, view) {
       x2: px,
       y1: 24,
       y2: height - 3,
-      stroke: "#173e43",
+      stroke: "var(--color-ink)",
       "stroke-width": 1.5,
     }),
-    svg("path", { d: "M" + (px - 4) + " 23h8l-4 6z", fill: "#173e43" }),
+    svg("path", {
+      d: "M" + (px - 4) + " 23h8l-4 6z",
+      fill: "var(--color-ink)",
+    }),
   );
   board.append(pointer);
   const showTip = (text, clientX) => {
