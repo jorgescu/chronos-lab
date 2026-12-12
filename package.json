@@ -10,7 +10,9 @@
     "build": "node scripts/build.mjs",
     "test": "node --test tests/core.test.mjs && python3 tests/oracle.py",
     "typecheck": "tsc --noEmit",
-    "bench": "node tests/bench.mjs"
+    "bench": "node tests/bench.mjs",
+    "dev": "node scripts/dev.mjs",
+    "test:design": "node --test tests/design.test.mjs"
   },
   "dependencies": {
     "react": "19.2.0",
@@ -19,6 +21,7 @@
   "devDependencies": {
     "@playwright/test": "^1.56.1",
     "esbuild": "0.25.12",
+    "scootch": "1.0.0",
     "typescript": "5.9.3"
   }
 }

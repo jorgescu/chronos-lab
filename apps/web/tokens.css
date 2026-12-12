@@ -1,0 +1,64 @@
+@import "./ids.css";
+:root {
+  /* Surfaces, foregrounds and controls */
+  --color-page: #f3f6f3;
+  --color-panel: #ffffff;
+  --color-inset: #edf3ee;
+  --color-ink: #183336;
+  --color-muted: #506568;
+  --color-label: #385854;
+  --color-line: #d5dfdc;
+  --color-control-edge: #718580;
+  --color-accent: #086c5e;
+  --color-on-accent: #ffffff;
+  --color-hover: #eff7f3;
+  --color-pressed: #23554d;
+  --color-accent-hover: #0d5247;
+  --color-focus: #007b86;
+  --color-header: #102f32;
+  --color-header-ink: #f1f8f6;
+  --color-header-muted: #c0d4cf;
+  --color-header-active: #99d9bd;
+
+  /* Deadline status is also written out in the inspector. */
+  --color-success: #12654f;
+  --color-success-fill: #e8f4ec;
+  --color-success-edge: #b4d6c3;
+  --color-warning: #913a1d;
+  --color-warning-fill: #fcf0e5;
+  --color-warning-edge: #e4b7a3;
+  --color-error: #922f1a;
+  --color-error-fill: #fff0eb;
+
+  /* Shared by SVG presentation attributes, legend and editor swatches. */
+  --color-blocked-fill: #f7e3cf;
+
+  --space-inline: 0.375rem;
+  --space-inset: 1.25rem;
+
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono:
+    "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+  --font-size-control: 0.875rem;
+  --font-size-copy: 0.9375rem;
+  --font-size-section: 1.125rem;
+  --font-size-panel-title: 1.25rem;
+  --font-size-title: clamp(2rem, 4.1vw, 3.8rem);
+  --line-height-body: 1.5;
+  --line-height-compact: 1.35;
+  --weight-label: 600;
+  --weight-strong: 700;
+  --tracking-title: -0.04em;
+
+  --radius-control: 6px;
+  --radius-panel: 12px;
+  --radius-pill: 20px;
+  --border-width-focus: 3px;
+  --opacity-disabled: 0.52;
+
+  /* Adapter for the unmodified labs-ui player and event rows. */
+  --labs-accent: var(--color-accent);
+  --labs-surface: var(--color-panel);
+  --labs-line: var(--color-control-edge);
+  --labs-focus: var(--color-focus);
+}

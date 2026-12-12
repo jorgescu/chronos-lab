@@ -10,3 +10,4 @@ playwright-report/
 # Local verification outputs
 /.ci-output/
 /release-bundle/
+/.notes/
