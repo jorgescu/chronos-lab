@@ -24,7 +24,7 @@ jobs:
           echo "567725f83133b7449dbfc6eb87bbc31f1c4df8d035687d17f07e46ce78a27980  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c -
           tar -I zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/$bundle/bin" >> "$GITHUB_PATH"
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: '24'
       - uses: actions/checkout@v7
