@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - name: Install Lean release
@@ -27,7 +27,7 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           repository: jorgescu/chronos-lab
           ref: 5646a261fcea7a3c62d281c645435e4be5947600
